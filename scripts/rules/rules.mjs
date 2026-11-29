@@ -152,7 +152,7 @@ export const CATALOG = [
   {
     id: "db-egress-reads",
     scope: "project",
-    // 3.4.16 / 2.4.15: rewritten from what Bastien Detraz measured on a real account on the Launch
+    // 3.4.16 / 2.4.15: rewritten from what a user measured on a real account on the Launch
     // plan (mail of 22/10/2026): a page rendered at every visit whatever its `revalidate` (its tree
     // read the session, or a CSP nonce), 600 s woken by a regular automated visitor (7 h awake a
     // day before it, 17 to 19 h after, about 80 % of the bill), and 2.1 GB sent in three weeks by

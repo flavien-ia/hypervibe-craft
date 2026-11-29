@@ -144,7 +144,7 @@ expect("gh api --method PATCH /repos/octo/demo --field visibility=public", "ask"
 expect("gh api -X PATCH repos/octo/demo -f name=nouveau-nom", "ask");
 expect("gh api -X POST user/repos -f name=x -f visibility=public", "ask");
 // GitHub makes a repository public when the body says nothing (`private` defaults to false):
-// a creation asks unless it says private (Bastien Detraz, 10/10/2026).
+// a creation asks unless it says private (a user's report, 10/10/2026).
 expect("gh api user/repos -f name=demo", "ask");
 expect("gh api -X POST user/repos -f name=demo", "ask");
 expect("gh api orgs/acme/repos -f name=demo", "ask");
@@ -734,7 +734,7 @@ console.log("\n── La table OpenCode : pas plus large que le garde-fou, la ou
     ["gh release list", "allow"],
   );
   // A repository created through the API is public unless the body says otherwise (3.4.10, found
-  // by Bastien Detraz): the creations ask in both, and the bare read of the list passes in both.
+  // by a user): the creations ask in both, and the bare read of the list passes in both.
   dressed.push(
     ["gh api user/repos -f name=demo", "ask"],
     ["gh api -X POST user/repos -f name=demo", "ask"],
@@ -1537,7 +1537,7 @@ console.log("\n── La question d'un push nomme les commits qui partent (3.4.1
   rmSync(racine, { recursive: true, force: true });
 }
 
-console.log("\n── La question d'un push forcé dit aussi ce que le distant perd (retours de Bastien Detraz, 3.4.17 / 2.4.16) ──");
+console.log("\n── La question d'un push forcé dit aussi ce que le distant perd (retours d'un utilisateur, 3.4.17 / 2.4.16) ──");
 {
   // Pour `git push --force origin main`, la question ne disait que ce qui part (origin/main..main) :
   // les commits que la branche du distant perd (main..origin/main) n'y étaient pas, et le « oui »

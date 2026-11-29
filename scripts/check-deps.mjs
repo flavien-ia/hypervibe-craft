@@ -312,7 +312,7 @@ function checkVercel() {
 // -----------------------------------------------------------------------------
 function findGitConfigWalkUp() {
   // Walk up from cwd until we find .git/config or hit the filesystem root.
-  // This is useful for monorepo sub-apps (e.g. books/apps/hyperarme) where .git lives at the monorepo root.
+  // This is useful for monorepo sub-apps (e.g. acme/apps/demo-app) where .git lives at the monorepo root.
   let dir = resolve(".");
   while (true) {
     const candidate = join(dir, ".git", "config");

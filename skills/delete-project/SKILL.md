@@ -194,7 +194,7 @@ The resulting JSON has the form:
 }
 ```
 
-Any section may also carry an **`excluded`** array: resources whose name matched but that were re-attributed to a **more specific sibling project** (`street-cool` when deleting `street`), or recognized as **shared Hypervibe infrastructure** (the `hypervibe-jobs` worker), or **declared shared in the project's manifest**, whatever their kind (a database, a bucket, a DNS zone, an email route, a scheduled task, a Vercel project, a repository...). The two sections that hold a single resource say it by their flag: a shared backup target sets `dbBackup.isTarget` to false, a shared repository sets `github.exists` to false, and the resource moves into their `excluded` array. They are NEVER deleted; surface them in section 2.4 with their `excludedReason`.
+Any section may also carry an **`excluded`** array: resources whose name matched but that were re-attributed to a **more specific sibling project** (`bistro-chic` when deleting `bistro`), or recognized as **shared Hypervibe infrastructure** (the `hypervibe-jobs` worker), or **declared shared in the project's manifest**, whatever their kind (a database, a bucket, a DNS zone, an email route, a scheduled task, a Vercel project, a repository...). The two sections that hold a single resource say it by their flag: a shared backup target sets `dbBackup.isTarget` to false, a shared repository sets `github.exists` to false, and the resource moves into their `excluded` array. They are NEVER deleted; surface them in section 2.4 with their `excludedReason`.
 
 The block prints the inventory JSON directly (and echoes its absolute path as `INVENTORY_FILE=…`). Read the JSON from that output. **Keep the `INVENTORY_FILE=…` path**: Phase 3 is given that exact path, pasted as is. The run folder has a unique name, so it cannot be rebuilt by hand, and no other deletion running at the same time can write into it. Move on to Phase 2, unless the inventory is empty in the cloud (section 1.1).
 
@@ -494,7 +494,7 @@ Ordered list with click-by-click instructions:
   ```
 - **No**, or the command fails → one line: the right stays, and the same command gives it back whenever they like.
 
-When the right was already there before this run (`github.deletion.right.ok: true` at the inventory), leave it as it is and say so in one line, with that command. (A remark of Bastien Detraz, 10/10/2026.)
+When the right was already there before this run (`github.deletion.right.ok: true` at the inventory), leave it as it is and say so in one line, with that command. (A user's remark, 10/10/2026.)
 
 ### 4.5 Closing note
 > "There you go, the automatable cloud infrastructure is cleaned up. You still have the X manual actions above to finish the cleanup. No rush - you can do it at your own pace. If you want, I can stay here and guide you step by step when you click."
@@ -570,7 +570,7 @@ The env vars scan (Phase 1, env vars sub-step) is **conservative**: any non-whit
 The **webhooks** are safe to delete (1 per project, URL clearly linked). The **products** are rarely scoped per project → the script does NOT delete them automatically, they are merely mentioned in the report for a manual decision.
 
 ### Ambiguous names
-Matching is word-boundary based, not substring based: deleting `art` does not match `smart-app`, and the shared background workers (`hypervibe-jobs`, legacy `db-backup`) are excluded by name whatever the project is called. When several projects share a prefix (`street` and `street-cool`), every resource that also matches a **more specific known project** (known = shared-worker registry, sibling folders of the project dir, Neon/Vercel project lists) is automatically moved to the section's `excluded` array and left untouched. Limit: a sibling project with zero local footprint (no folder, no registry job, not visible in the Neon/Vercel lists) cannot be recognized, so its derived resources would still show up in the inventory. **The Phase 2 review stays the final safety net**: read the resource names carefully before validating the scope, and when in doubt ask the user.
+Matching is word-boundary based, not substring based: deleting `art` does not match `smart-app`, and the shared background workers (`hypervibe-jobs`, legacy `db-backup`) are excluded by name whatever the project is called. When several projects share a prefix (`bistro` and `bistro-chic`), every resource that also matches a **more specific known project** (known = shared-worker registry, sibling folders of the project dir, Neon/Vercel project lists) is automatically moved to the section's `excluded` array and left untouched. Limit: a sibling project with zero local footprint (no folder, no registry job, not visible in the Neon/Vercel lists) cannot be recognized, so its derived resources would still show up in the inventory. **The Phase 2 review stays the final safety net**: read the resource names carefully before validating the scope, and when in doubt ask the user.
 
 ### `.env.delete-check` temp file
 The Phase 1 script temporarily creates a `.env.delete-check` file to parse the var names (NOT the values). It deletes it systematically at the end, even on error. Check in the report that it does not exist in the local project after the run.

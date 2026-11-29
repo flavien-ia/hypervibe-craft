@@ -101,8 +101,10 @@ writeFileSync(
   fausseCli,
   [
     "import { appendFileSync } from 'node:fs';",
+    // FAUSSE_CLI_MODE: '<mode>' or '<mode>@<version>' (the version `vercel --version` answers).
+    "const [mode, version = '65.9.0'] = String(process.env.FAUSSE_CLI_MODE).split('@');",
+    "if (process.argv[2] === '--version') { console.log('Vercel CLI ' + version); process.exit(0); }",
     "appendFileSync(process.env.FAUSSE_CLI_JOURNAL, process.argv.slice(2).join(' ') + '\\n');",
-    "const mode = process.env.FAUSSE_CLI_MODE;",
     "if (mode === 'absente') { console.error('Error: Environment Variable was not found.'); process.exit(1); }",
     "if (mode === 'projet') { console.error('Error: Project not found.'); process.exit(1); }",
     "console.log('Removed Environment Variable');",
@@ -199,6 +201,9 @@ try {
   console.log("\n── Retirer sans jeton : le repli par la ligne de commande ──");
   r = await lancerParCli(["--remove", "A_RETIRER"], "ok");
   check("sans jeton, le retrait passe par la CLI, un environnement à la fois, et réussit", r.code === 0 && r.demandes.length === 3 && r.demandes.every((d) => /^env rm A_RETIRER (production|preview|development) --yes$/.test(d)) && r.appels.length === 0 && /until the NEXT deployment/.test(r.stdout), `${dit(r)} | ${r.demandes.join(" ; ")}`);
+  // From CLI 66 (18/11/2026) a removal by an agent refuses --yes: it names the variable instead.
+  r = await lancerParCli(["--remove", "A_RETIRER"], "ok@67.0.0");
+  check("... avec une CLI 66 ou plus récente, le retrait nomme la variable (--confirm-name), jamais --yes", r.code === 0 && r.demandes.length === 3 && r.demandes.every((d) => /^env rm A_RETIRER (production|preview|development) --confirm-name A_RETIRER$/.test(d)), `${dit(r)} | ${r.demandes.join(" ; ")}`);
   r = await lancerParCli(["--remove", "A_RETIRER"], "absente");
   check("... une variable que la CLI dit introuvable : un succès, dit « was not there »", r.code === 0 && /was not there/.test(r.stdout) && !/NEXT deployment/.test(r.stdout), dit(r));
   r = await lancerParCli(["--remove", "A_RETIRER"], "projet");

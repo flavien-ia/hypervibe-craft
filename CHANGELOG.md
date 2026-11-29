@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.4.36 (29 novembre 2026)
+
+### Améliorations
+- **Vercel, version 66 et suivantes** : depuis la mi-novembre, la ligne de commande de Vercel refuse les suppressions confirmées à l'ancienne quand c'est Claude qui les lance. La mise à jour d'une variable d'environnement (quand l'accès par l'API a expiré) et la suppression d'un projet par `/delete-project` utilisent désormais la confirmation par le nom du projet, que Vercel exige. Les versions plus anciennes de Vercel continuent de fonctionner comme avant.
+- **Coffre-fort** : une nouvelle commande liste ce que contient le coffre (noms des éléments et de leurs champs), sans jamais afficher une seule valeur.
+
+### Coulisses
+- Les exemples cités dans les commentaires et les recettes du plugin utilisent désormais des noms de projets fictifs.
+- Recettes étendues au cas de la dernière version de Vercel.
+
 ## v3.4.35 (23 novembre 2026)
 
 ### Nouveautés
@@ -239,7 +249,7 @@
 ## v3.4.16 (23 octobre 2026)
 
 ### Sécurité
-- **Une clé d'envoi d'emails par projet** : jusqu'ici, `/add-email` copiait dans chaque projet la clé de votre compte Resend ou Brevo entier. Il suffisait d'un `.env` vu sur un écran partagé, d'une formation filmée ou d'un hébergeur qui fuit pour ouvrir tout le compte : ses domaines, ses contacts, l'envoi de tous vos projets. Chaque projet reçoit maintenant une clé à lui. Chez Resend, Hypervibe la fabrique : elle ne sert qu'à envoyer, et seulement depuis votre domaine une fois celui-ci vérifié. Chez Brevo, dont le service ne fabrique pas de clé à la demande, Hypervibe vous guide pour la créer au nom du projet. La clé du compte reste dans votre coffre-fort, pour les gestes sur le compte lui-même (signalé par Jérôme Carfantan).
+- **Une clé d'envoi d'emails par projet** : jusqu'ici, `/add-email` copiait dans chaque projet la clé de votre compte Resend ou Brevo entier. Il suffisait d'un `.env` vu sur un écran partagé, d'une formation filmée ou d'un hébergeur qui fuit pour ouvrir tout le compte : ses domaines, ses contacts, l'envoi de tous vos projets. Chaque projet reçoit maintenant une clé à lui. Chez Resend, Hypervibe la fabrique : elle ne sert qu'à envoyer, et seulement depuis votre domaine une fois celui-ci vérifié. Chez Brevo, dont le service ne fabrique pas de clé à la demande, Hypervibe vous guide pour la créer au nom du projet. La clé du compte reste dans votre coffre-fort, pour les gestes sur le compte lui-même (signalé par un utilisateur).
 - **Vos projets existants** : relancez `/add-email` dans chacun. Il repère un projet qui tient encore la clé du compte et propose de lui donner la sienne. Une fois chaque projet passé à sa propre clé, renouvelez la clé de votre compte chez Resend ou Brevo, rangez la nouvelle dans votre coffre et faites réenregistrer l'alerte de `/quotas` : les anciennes copies (dans des `.env`, chez l'hébergeur, dans des enregistrements de formation) cessent alors de marcher.
 - **Le coffre se referme pour de bon, au bout de six heures** : la session durait douze heures, et à son terme le fichier de session restait sur le disque, toujours capable d'ouvrir le coffre. Elle dure maintenant six heures, puis le coffre est réellement verrouillé : la fermeture est programmée dès l'ouverture (ordinateur éteint, elle se fait à la session suivante), et revérifiée à chaque démarrage. Hors Windows, le fichier de session n'est plus lisible que par son propriétaire. Pour les participants, une protection de plus : un ordinateur resté ouvert ne laisse plus leurs clés à portée toute la nuit.
 - **Le garde-fou montre les commits qui partent** : quand il demande de confirmer un `git push`, il liste maintenant les commits que ce push va envoyer. Un « oui » donné pour un seul commit avait emporté avec lui deux commits d'une autre session du même dépôt.
@@ -1226,7 +1236,7 @@ Une version de correction, centrée sur la base de données : plus sûre, plus d
 ## v2.5.2 (5 juillet 2026)
 
 ### Nouveautés
-- **Garde-fou anti-collision de noms** : avant de créer un projet, Hypervibe vérifie que le nom choisi ne se confond pas avec un projet déjà présent sur tes comptes (Neon, Vercel, dossiers voisins, horloge partagée des tâches de fond). Si un nom risque de rendre une suppression future ambiguë (par exemple créer « street » alors que « street-cool » existe déjà), il te prévient et propose des variantes sûres. Objectif : qu’un `/delete-project` n’emporte jamais le mauvais projet.
+- **Garde-fou anti-collision de noms** : avant de créer un projet, Hypervibe vérifie que le nom choisi ne se confond pas avec un projet déjà présent sur tes comptes (Neon, Vercel, dossiers voisins, horloge partagée des tâches de fond). Si un nom risque de rendre une suppression future ambiguë (par exemple créer « bistro » alors que « bistro-chic » existe déjà), il te prévient et propose des variantes sûres. Objectif : qu’un `/delete-project` n’emporte jamais le mauvais projet.
 
 ### Améliorations
 - **Migration automatique vers l’horloge partagée** : plus aucune commande à taper. En relançant `/start` après la mise à jour, Hypervibe détecte tout seul les anciens mécanismes de fond (sauvegardes, alertes de quota, tâches planifiées) et les regroupe dans le mécanisme unifié, en toute sécurité et avec ton accord à chaque étape.

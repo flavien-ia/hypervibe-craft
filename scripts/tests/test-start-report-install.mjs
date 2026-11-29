@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // test-start-report-install.mjs - Recette of /start telling the training space that the installation
-// succeeded (3.4.35, decision of Flavien of 23/11/2026).
+// succeeded (3.4.35, the author's decision of 23/11/2026).
 //
 //   - without a well-formed code, nothing is sent (exit 2);
 //   - with one: a POST of {code} alone, as JSON, to the address the environment names; 200 is

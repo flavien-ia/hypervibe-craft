@@ -178,7 +178,7 @@ check("... et pose le routeur de contact s'il manque, par le seul mode qui ne fa
   check("/gsc : le piège dit (411 = Content-Length absent ; un 403 juste après = l'ajout a échoué, pas un droit)", /\*\*411 Length Required\*\*/.test(gscPut) && /A 403 on the sitemap right after it does not mean a missing right: the property was never added/.test(gscPut));
 }
 
-// 3.4.31 / 2.5.10 (décision de Flavien du 15/11/2026) : /bootstrap propose d'abord le cœur de l'app (un ou
+// 3.4.31 / 2.5.10 (décision de l'auteur du 15/11/2026) : /bootstrap propose d'abord le cœur de l'app (un ou
 // deux écrans, recommandé), le cahier des charges complet ensuite, plus aucune option pour déposer un
 // cahier existant. Avec le cœur, l'Étape 6 ne construit que lui, le CLAUDE.md du projet le garde, et le
 // récapitulatif dit d'itérer. Le cahier complet n'est plus une commande : la skill interne _spec.

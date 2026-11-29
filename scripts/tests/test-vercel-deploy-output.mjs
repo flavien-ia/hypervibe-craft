@@ -2,7 +2,7 @@
 /**
  * Recette : lire l'URL de production dans la sortie de `vercel --prod`.
  *
- * Cette recette existe parce que le défaut s'est produit (bizbosch,
+ * Cette recette existe parce que le défaut s'est produit (sur un projet,
  * 2026-09-10). La CLI Vercel 59 aligne ses libellés en colonnes, sans
  * deux-points, et fait précéder la ligne de production des séquences ANSI de
  * son indicateur d'attente. L'ancienne expression cherchait « Aliased: » et
@@ -32,21 +32,21 @@ const verifier = (nom, condition, detail = "") => {
 const egal = (nom, obtenu, attendu) =>
   verifier(nom, obtenu === attendu, `obtenu ${JSON.stringify(obtenu)}, attendu ${JSON.stringify(attendu)}`);
 
-console.log("\nCLI Vercel 59 (sortie réelle du /bootstrap de bizbosch)");
+console.log("\nCLI Vercel 59 (sortie réelle d'un /bootstrap)");
 const cli59 = [
   "Build Completed in /vercel/output [40s]",
   "Deploying outputs...",
-  "\x1b[2K\x1b[1A\x1b[2K\x1b[G  Production      https://bizbosch-48qzncdlj-studio-flavien-chervet.vercel.app",
+  "\x1b[2K\x1b[1A\x1b[2K\x1b[G  Production      https://demoshop-48qzncdlj-studio-acme-industries.vercel.app",
   "Completing…",
-  "▲ Aliased         https://bizbosch.vercel.app",
+  "▲ Aliased         https://demoshop.vercel.app",
   "",
 ].join("\n");
 const r59 = parseDeployOutput(cli59);
-egal("alias lu malgré l'absence de deux-points", r59.aliasUrl, "https://bizbosch.vercel.app");
+egal("alias lu malgré l'absence de deux-points", r59.aliasUrl, "https://demoshop.vercel.app");
 egal(
   "URL de production lue malgré les séquences ANSI",
   r59.productionUrl,
-  "https://bizbosch-48qzncdlj-studio-flavien-chervet.vercel.app",
+  "https://demoshop-48qzncdlj-studio-acme-industries.vercel.app",
 );
 
 console.log("\nAnciennes CLI (libellés avec deux-points)");

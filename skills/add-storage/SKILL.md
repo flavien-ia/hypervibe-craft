@@ -84,10 +84,10 @@ Wait for the answer.
 
 ### Option 5 in detail - migrating a bucket to the EU jurisdiction
 
-The two jurisdictions are **separate namespaces**: the same bucket name can live in `global` AND in `eu` at the same time (verified on 2026-08-02 on an account holding `entremondes-assets` in both). So there is no temporary bucket and no double copy - create the EU twin directly under the **same name**:
+The two jurisdictions are **separate namespaces**: the same bucket name can live in `global` AND in `eu` at the same time (verified on 2026-08-02 on an account holding `acme-assets` in both). So there is no temporary bucket and no double copy - create the EU twin directly under the **same name**:
 
 1. `wrangler r2 bucket create <bucket> -J eu` - the global bucket keeps serving traffic, untouched
-2. Copy the objects **once**, global → EU: Node script with `@aws-sdk/client-s3` and two S3 clients, source endpoint `https://<account-id>.r2.cloudflarestorage.com`, destination `https://<account-id>.eu.r2.cloudflarestorage.com` (pattern of the hyperart migration, 2026-05-13)
+2. Copy the objects **once**, global → EU: Node script with `@aws-sdk/client-s3` and two S3 clients, source endpoint `https://<account-id>.r2.cloudflarestorage.com`, destination `https://<account-id>.eu.r2.cloudflarestorage.com` (pattern of a real migration, 2026-05-13)
 3. If the bucket is public: `wrangler r2 bucket dev-url enable <bucket> -J eu` → note the new `pub-<hash>.r2.dev` URL
 4. Switch the app via `_push-env-vars`: `R2_ENDPOINT` (with the `.eu.`), `R2_PUBLIC_URL` (new hash), and the new S3 keys (see pitfall **(a)**)
 5. Check that the app reads AND writes correctly on the EU bucket, and only then empty + delete the old one (`wrangler r2 bucket delete <bucket>`, no `-J`; Cloudflare refuses to delete a bucket that still holds objects)

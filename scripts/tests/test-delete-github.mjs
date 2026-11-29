@@ -34,12 +34,12 @@ function fakeGh(answers) {
   };
   return { run, asked };
 }
-const VIEW = { code: 0, stdout: JSON.stringify({ name: "flavienchervet.fr", nameWithOwner: "acme/flavienchervet.fr", url: "https://github.com/acme/flavienchervet.fr", visibility: "PRIVATE", isPrivate: true }), stderr: "" };
+const VIEW = { code: 0, stdout: JSON.stringify({ name: "acme-site.fr", nameWithOwner: "acme/acme-site.fr", url: "https://github.com/acme/acme-site.fr", visibility: "PRIVATE", isPrivate: true }), stderr: "" };
 
 {
-  const gh = fakeGh({ "repo view acme/flavienchervet.fr": VIEW });
-  const r = await githubRepositoryOf({ projectDir: "x", project: "site", run: gh.run, origin: () => "github.com/acme/flavienchervet.fr" });
-  check("the repository the folder pushes to is the one looked at, an organisation's and a dotted name included", r.exists === true && r.foundVia === "origin" && r.url === "https://github.com/acme/flavienchervet.fr", JSON.stringify(r));
+  const gh = fakeGh({ "repo view acme/acme-site.fr": VIEW });
+  const r = await githubRepositoryOf({ projectDir: "x", project: "site", run: gh.run, origin: () => "github.com/acme/acme-site.fr" });
+  check("the repository the folder pushes to is the one looked at, an organisation's and a dotted name included", r.exists === true && r.foundVia === "origin" && r.url === "https://github.com/acme/acme-site.fr", JSON.stringify(r));
   check("... and the signed-in account is never asked then", !gh.asked.some((q) => q.includes("api user")), gh.asked.join(" | "));
 }
 {
@@ -251,7 +251,7 @@ check("the execution deletes the repository last, after the memory", exec.indexO
 const skill = readFileSync(join(ROOT, "skills", "delete-project", "SKILL.md"), "utf8");
 check("the skill asks gh for the right with the person, before the execution", /gh auth refresh -h github\.com -s delete_repo/.test(skill) && skill.indexOf("gh auth refresh -h github.com -s delete_repo") < skill.indexOf("## Phase 3"));
 check("... offers to keep the code repository, and lists the github category", /Keep the code repository/.test(skill) && /"memory","github"\]/.test(skill));
-// gh keeps a right until it is taken back (a remark of Bastien Detraz, 10/10/2026): the right the
+// gh keeps a right until it is taken back (a user's remark, 10/10/2026): the right the
 // run asked for is offered back at the end, after the report, never before the execution.
 const giveBack = skill.indexOf("gh auth refresh -h github.com --remove-scopes delete_repo");
 check("... and offers the right back at the end, once the report is given", giveBack > skill.indexOf("### 4.3") && skill.indexOf("### 4.3") > skill.indexOf("## Phase 3") && /Yes, give it back/.test(skill), `at ${giveBack}`);

@@ -81,6 +81,8 @@ function flagValue(args, name) {
 export function fakeCli(state, args, input = "") {
   state.calls.push({ via: "cli", args: [...args], input });
   const out = (stdout, stderr = "", status = 0) => ({ status, stdout, stderr });
+  // The version a script reads to know how a removal is approved (`--confirm-name` from CLI 66).
+  if (args[0] === "--version") return out(`Vercel CLI ${state.cliVersion ?? "59.0.0"}\n`);
   const json = args.includes("--format") || args.includes("--json");
   // A CLI without JSON output names the first option it does not know.
   if (json && !state.cliJson) return out("", `Error: unknown or unexpected option: ${args.includes("--json") ? "--json" : "--format"}\n`, 2);

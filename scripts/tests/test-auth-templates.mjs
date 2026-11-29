@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // test-auth-templates.mjs - The sign-in a project receives from /add-auth, read in the templates
-// themselves (retours de Manuel Ferreira, 12/11/2026, corrective 3.4.30):
+// themselves (retours d'un utilisateur, 12/11/2026, corrective 3.4.30):
 //   1. no pattern the T3 lint refuses (`next build` stops on it): `!x || !x.y` where `x?.y` is
 //      asked (prefer-optional-chain), a type assertion after `"k" in err` has already narrowed it
 //      (no-unnecessary-type-assertion);

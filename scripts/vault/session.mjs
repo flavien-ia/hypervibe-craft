@@ -4,7 +4,7 @@
 // ~/.hypervibe/bw-session ("<unix_timestamp>\n<token>"), and every read that is not a window takes
 // it from there: vault.mjs, and in the Enterprise harnesses bw-org.mjs and apply-bienvenue.mjs.
 // TTL_SECONDS below is the ONE length of a session all of them read: 12 hours since 3.4.31 /
-// 2.5.10 (Flavien's decision of 15/11/2026, one unlock for a working day), 6 from 3.4.16 / 2.4.15,
+// 2.5.10 (the author's decision of 15/11/2026, one unlock for a working day), 6 from 3.4.16 / 2.4.15,
 // 12 before.
 //
 // Until then that length was only a rule of the scripts: a read refused an older session, but

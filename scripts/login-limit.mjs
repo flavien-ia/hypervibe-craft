@@ -82,9 +82,8 @@ export const OLD_ROUTE = [
 ].join("\n");
 
 /** An older form of the same route, from before the public mirror (before v2.4.1): in no published
- *  version that could be read, but found word for word in four of Flavien's projects (maigic,
- *  books/apps/hyperprompt, atelier-ia-qalia, ia-booster-qalia), read only, on 02/11/2026; a fifth
- *  (plus33) has the same text with relative imports, and is not this form. Recognised for the route
+ *  version that could be read, but found word for word in four of the author's projects, read
+ *  only, on 02/11/2026; a fifth has the same text with relative imports, and is not this form. Recognised for the route
  *  only: an authorize() or a form of a form never read stays for /security. */
 export const OLD_ROUTE_PRE_MIRROR = [
   'import { type NextRequest, NextResponse } from "next/server";',

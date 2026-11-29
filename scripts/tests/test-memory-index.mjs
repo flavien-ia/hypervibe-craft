@@ -27,17 +27,17 @@ function check(name, ok, detail = "") {
 const index = [
   "# Mémoire projet",
   "",
-  "- [Street Cool : déploiement](project_street_cool.md) - le projet lui-même",
-  "- [Facturation](project_facturation.md) - mentionne street-cool au passage, dans une comparaison",
-  "- [Street](project_street.md) - un autre projet, dont le nom est un préfixe",
+  "- [Bistro Chic : déploiement](project_bistro_chic.md) - le projet lui-même",
+  "- [Facturation](project_facturation.md) - mentionne bistro-chic au passage, dans une comparaison",
+  "- [Bistro](project_bistro.md) - un autre projet, dont le nom est un préfixe",
   "",
   "## Revues",
   "",
-  "- [Revue street-cool](review_street_cool.md) - fichier conservé pour relecture",
+  "- [Revue bistro-chic](review_bistro_chic.md) - fichier conservé pour relecture",
   "",
   "## Section entière du projet",
   "",
-  "- [Notes street-cool](notes_street_cool.md) - la seule ligne de sa section",
+  "- [Notes bistro-chic](notes_bistro_chic.md) - la seule ligne de sa section",
   "",
   "## Autre",
   "",
@@ -48,18 +48,18 @@ const index = [
 // Only two files are deleted in this run: the project's own, and the notes
 // whose section then becomes empty. The review file is KEPT (not named after
 // the project by the inventory's rule), so its line must stay.
-const deleted = ["project_street_cool.md", "notes_street_cool.md"];
+const deleted = ["project_bistro_chic.md", "notes_bistro_chic.md"];
 
 const lines = index.split("\n");
 const cibles = indexLinesFor(lines, deleted);
-check("indexLinesFor : exactement les lignes dont le lien pointe vers un fichier supprime", cibles.length === 2 && cibles.every((l) => /project_street_cool\.md|notes_street_cool\.md/.test(l)), `${cibles.length}`);
-check("indexLinesFor : accepte un chemin devant le nom de fichier", indexLinesFor(lines, ["C:/x/memory/project_street_cool.md"]).length === 1);
+check("indexLinesFor : exactement les lignes dont le lien pointe vers un fichier supprime", cibles.length === 2 && cibles.every((l) => /project_bistro_chic\.md|notes_bistro_chic\.md/.test(l)), `${cibles.length}`);
+check("indexLinesFor : accepte un chemin devant le nom de fichier", indexLinesFor(lines, ["C:/x/memory/project_bistro_chic.md"]).length === 1);
 
 const { text, removed } = trimIndex(index, deleted);
 check("trimIndex : deux lignes retirees, rendues a l'appelant", removed.length === 2);
-check("la ligne d'un autre sujet qui cite le projet au passage reste", /Facturation.*street-cool au passage/.test(text));
-check("la ligne du projet homonyme par prefixe reste", /\[Street\]\(project_street\.md\)/.test(text));
-check("le fichier conserve pour relecture garde sa ligne", /review_street_cool\.md/.test(text));
+check("la ligne d'un autre sujet qui cite le projet au passage reste", /Facturation.*bistro-chic au passage/.test(text));
+check("la ligne du projet homonyme par prefixe reste", /\[Bistro\]\(project_bistro\.md\)/.test(text));
+check("le fichier conserve pour relecture garde sa ligne", /review_bistro_chic\.md/.test(text));
 check("la section devenue vide perd son titre", !/## Section entière du projet/.test(text));
 check("les autres titres restent", /## Revues/.test(text) && /## Autre/.test(text) && /^# Mémoire projet/m.test(text));
 // Two lines removed, then the empty section: its heading and the two blank

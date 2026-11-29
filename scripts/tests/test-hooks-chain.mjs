@@ -119,7 +119,7 @@ exit 0
 `;
 const oldFrench = `#!/usr/bin/env sh
 # hypervibe-managed pre-push chain
-# --- chainage des hooks propres a chaque depot (pose par spinoza P4) ---------
+# --- chainage des hooks propres a chaque depot (pose par acme-crm P4) ---------
 # Convention generique : tout depot peut committer son propre .hooks/pre-push,
 TOPLEVEL=$(git rev-parse --show-toplevel 2>/dev/null)
 if [ -n "$TOPLEVEL" ] && [ -f "$TOPLEVEL/.hooks/pre-push" ]; then
@@ -137,7 +137,7 @@ check("le rafraichissement remplace les deux anciens blocs", refreshed.length ==
 check(
   "le bloc rafraichi porte l'opt-in, et le reste du hook est intact",
   newCommit.includes(`--get ${TRUST_KEY}`) && newCommit.includes('GITLEAKS="/somewhere/gitleaks"') && newCommit.includes("# hypervibe-managed gitleaks pre-commit") &&
-    newPush.includes(`--get ${TRUST_KEY}`) && !/pose par spinoza/.test(newPush),
+    newPush.includes(`--get ${TRUST_KEY}`) && !/pose par acme-crm/.test(newPush),
 );
 check("un second passage ne change plus rien", refreshChainBlocks(oldDir).length === 0);
 

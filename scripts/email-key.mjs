@@ -4,7 +4,7 @@
 // Until 3.4.15 /add-email copied the key of the WHOLE email account (a Resend "Full Access" key,
 // the Brevo account's key) into the .env and the hosting of every project: a .env shown on screen
 // (a filmed training), a repository or a host that leaks, and the whole account was open (sending,
-// domains, contacts), for every project at once (Jérôme Carfantan's mail of 21/10/2026). Now each
+// domains, contacts), for every project at once (a trainer's mail of 21/10/2026). Now each
 // project holds a key of its own, and the account's key stays in the vault, for the harness's
 // gestures on the account itself (a sending domain and its records, the senders, the quotas, and
 // the projects' keys):

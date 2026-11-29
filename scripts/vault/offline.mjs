@@ -1,6 +1,6 @@
 // offline.mjs - Telling "no internet" from "wrong master password", in the vault's window.
 //
-// On 18/11/2026, without a connection, Flavien typed his RIGHT master password three times and the
+// On 18/11/2026, without a connection, the author typed the RIGHT master password three times and the
 // window answered "Master password incorrect" three times: it read an empty answer of `bw unlock` as
 // a typo, whatever the cause, and burnt the three tries on a network that was down. Now the window
 // asks the server first (a short request, bounded in time) and says that internet is needed,

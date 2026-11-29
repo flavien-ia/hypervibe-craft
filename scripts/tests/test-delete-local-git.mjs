@@ -92,7 +92,7 @@ try {
     check("un chiffre que git ne donne pas reste null, jamais 0", enPanne.repo === true && enPanne.uncommitted === null && enPanne.unpushed === null, JSON.stringify(enPanne));
   }
 
-  console.log("\n── Ce que le distant tient vraiment (retours de Bastien Detraz, 3.4.17) ──");
+  console.log("\n── Ce que le distant tient vraiment (retours d'un utilisateur, 3.4.17) ──");
   {
     // The verdict "deletable without loss", as section 1.1 of the skill gives it from the fields the
     // inventory has (those of 3.4.16 alone, on the code before this release).

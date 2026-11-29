@@ -40,9 +40,9 @@ export const PNPM_OVERRIDES = { postcss: "^8.5.23" };
 // up to 9 put every *eslint* and *prettier* package there by default; pnpm 10 stopped, and pnpm
 // 11 no longer reads that setting from .npmrc. On a site made by /bootstrap with pnpm 10 or later,
 // `pnpm lint` then stopped on "ESLint couldn't find the plugin eslint-plugin-react-hooks" (8 of
-// Flavien's 9 projects, found on 2026-10-05). pnpm 11 reads it in pnpm-workspace.yaml, and so does
+// the author's 9 projects, found on 2026-10-05). pnpm 11 reads it in pnpm-workspace.yaml, and so does
 // a recent pnpm 10 (10.28.0); an older pnpm 10 reads it only in .npmrc (10.4.1 and 10.5.2, tried
-// on 2026-10-06 on two of Flavien's projects that pin them, where the block alone repaired
+// on 2026-10-06 on two of the author's projects that pin them, where the block alone repaired
 // nothing). Each version reads its own place and ignores the other without a word: the block
 // always, and NPMRC_PUBLIC_HOIST where the project's own pnpm does not read the block
 // (pnpmReadsHoist). Checked on 2026-10-05 on a copy of a real site's configuration: lint passes

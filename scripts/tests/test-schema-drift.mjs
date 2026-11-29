@@ -4,9 +4,9 @@
  *
  * Aucun accès réseau : la sortie de `drizzle-kit export` et le catalogue de la
  * base sont injectés. Les cas viennent de défauts réels : une colonne créée en
- * base hors du code (studio-entremondes, 2026-08-30) que le push allait
+ * base hors du code (un projet, 2026-08-30) que le push allait
  * supprimer, un tablesFilter qui ne couvrait pas les tables du schéma
- * (hypermedia-cockpit, 2026-09-11), et `numeric(6, 2)` contre `numeric(6,2)`,
+ * (un autre projet, 2026-09-11), et `numeric(6, 2)` contre `numeric(6,2)`,
  * fausse alerte du premier essai sur une vraie base.
  *
  * Plus une lecture des sources : les scripts qui poussent en --force passent

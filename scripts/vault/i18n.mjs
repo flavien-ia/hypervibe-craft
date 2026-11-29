@@ -96,7 +96,7 @@ const STRINGS = {
 
   fr: {
     // Words that need no accent: the window's terminal does not show them on Windows, and a word
-    // with its accent dropped reads wrong (Flavien, 11/11/2026).
+    // with its accent dropped reads wrong (the author, 11/11/2026).
     stuckOnPage: "La page du service ne ressemble pas aux instructions de Claude, ou tu ne trouves pas quoi faire ? Fais une capture de la page (un screenshot) et colle-la dans Claude : il te guide. Laisse ce cadre ouvert pendant ce temps.\n",
     reassure: "Cette fenetre est normale : c'est ici, et seulement ici, que tu tapes tes mots de passe et tes cles.\nClaude ne voit rien de ce que tu y tapes, et tu ne peux rien casser : une faute de frappe se rattrape en recommencant. Quand c'est fini, reviens simplement dans Claude.\n",
     pressEnter: "\nAppuie sur Entree pour fermer...",

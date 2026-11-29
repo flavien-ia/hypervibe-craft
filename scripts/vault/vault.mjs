@@ -23,6 +23,8 @@
 //   node vault.mjs status               -> prints "unlocked" | "locked" | "expired"
 //   node vault.mjs account              -> {"signedIn": true|false, "account": ..., "server": ...}:
 //                                          is an account connected on this machine? (unlocks nothing)
+//   node vault.mjs list                 -> [{ name, folder, service, fields: [{ name, secret }], updated }]:
+//                                          the inventory, names only, never a value
 //
 // EXIT CODES (mirror the perso bw-get convention, relied on by the auto-unlock pattern)
 //   0 ok | 2 vault locked (no session) | 3 session expired (>12h, locked on the way) | 4 item not found
@@ -268,6 +270,42 @@ export function putItem(name, fields, { service, folder = "Global", allowEmpty =
   return existing ? "updated" : "created";
 }
 
+/** The inventory of the vault, WITHOUT ANY VALUE (2026-11-28): each item's name, folder, service
+ *  (from a "Service: X" note, nothing else of the notes) and the NAMES of its fields, each said
+ *  secret or text. Asked by the brain to list the AI's keys. The values bw hands back stay in this
+ *  process: only names leave it. Throws { code } as getSecret does. */
+export function listItems() {
+  const { token } = readSession();
+  const res = runBw(["list", "items"], token);
+  if (res.status !== 0) {
+    const sessionUsable = runBw(["unlock", "--check", "--nointeraction"], token).status === 0;
+    const e = new Error(isAuthFailure(res) || !sessionUsable ? "Session no longer valid (run unlock)." : "Could not list the vault");
+    e.code = isAuthFailure(res) || !sessionUsable ? 3 : 1;
+    throw e;
+  }
+  let items;
+  let folders;
+  try {
+    items = JSON.parse(res.stdout || "[]");
+    folders = JSON.parse(runBw(["list", "folders"], token).stdout || "[]");
+  } catch {
+    const e = new Error("Could not parse bw JSON");
+    e.code = 1;
+    throw e;
+  }
+  const folderName = new Map(folders.map((f) => [f.id, f.name]));
+  return items
+    .filter((i) => typeof i?.name === "string")
+    .map((i) => {
+      const service = /^Service: ([\p{L}\p{N} ._&'-]{1,60})$/u.exec(String(i.notes ?? "").split(/\r?\n/)[0] ?? "")?.[1] ?? null;
+      const fields = (Array.isArray(i.fields) ? i.fields : []).map((f) => ({ name: String(f.name ?? ""), secret: f.type !== 0 }));
+      // A login item: the names of what it holds, never what.
+      if (i.login) for (const k of ["username", "password", "totp"]) if (i.login[k]) fields.push({ name: k, secret: k !== "username" });
+      return { name: i.name, folder: folderName.get(i.folderId) ?? null, service, fields, updated: i.revisionDate ?? null };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** Returns "unlocked" | "locked" | "expired". Probes bw with the stored token so it reflects
  *  whether the vault is ACTUALLY usable, not just the file timestamp (a token can be revoked /
  *  rejected before its 12 hours are over). We use `unlock --check`, which validates the token against the
@@ -355,8 +393,11 @@ if (isMain) {
     } else if (cmd === "account") {
       process.stdout.write(JSON.stringify(accountStatus()));
       process.exit(0);
+    } else if (cmd === "list") {
+      process.stdout.write(JSON.stringify(listItems()));
+      process.exit(0);
     } else {
-      console.error("Usage: vault.mjs <get|delete|status|account> ...");
+      console.error("Usage: vault.mjs <get|delete|status|account|list> ...");
       process.exit(1);
     }
   } catch (e) {

@@ -43,7 +43,7 @@ function check(name, ok, detail = "") {
 const lf = (t) => String(t).replace(/\r\n/g, "\n");
 const tpl = (rel) => lf(readFileSync(join(ROOT, "templates", rel), "utf8"));
 const fix = (name) => readFileSync(join(FIX, name), "utf8");
-// 3.4.30 (retours de Manuel Ferreira, 12/11/2026) changed two templates OUTSIDE what this repair
+// 3.4.30 (retours d'un utilisateur, 12/11/2026) changed two templates OUTSIDE what this repair
 // rewrites: the account check of the jwt callback (auth/users/auth.ts) and the type assertion of the
 // sign-up's error (auth-signup). A 3.4.22 project repaired here gets this version's authorize() and
 // forms, not those (/security, 1b, and the project's lint catch them). What the repair must give is
@@ -312,7 +312,7 @@ try {
     const mono = projet("mono", { mode: "admin", app: "apps/web" });
     const fmo = L.findLoginLimit(mono).found;
     // The older form of the route, from before the public mirror (found word for word in four of
-    // Flavien's projects): recognised for the route only.
+    // the author's projects): recognised for the route only.
     check("la forme d'avant le miroir public est celle que le script reconnaît, à l'octet", lf(fix("route-pre-mirror.ts.txt")) === L.OLD_ROUTE_PRE_MIRROR && L.OLD_ROUTES.length === 2);
     const preMiroir = projet("pre-miroir", { extra: { "src/app/api/auth/[...nextauth]/route.ts": fix("route-pre-mirror.ts.txt") } });
     const fpm = L.findLoginLimit(preMiroir).found;

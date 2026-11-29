@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // test-vault-session.mjs - The vault's session: 12 hours, one length for every reader, and a real
 // end (3.4.16 / 2.4.15, security audit of 23/10/2026, which set 6 hours; 12 again since 3.4.31 /
-// 2.5.10, Flavien's decision of 15/11/2026: one unlock for a working day, the real end unchanged).
+// 2.5.10, the author's decision of 15/11/2026: one unlock for a working day, the real end unchanged).
 //
 // Until then the session's limit (12 hours) was only a rule of the scripts: a read refused an older
 // session, but nothing ever ran `bw lock`, and the token kept opening the vault to any program of

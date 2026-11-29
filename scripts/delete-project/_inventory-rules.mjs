@@ -22,7 +22,7 @@ export const isStripeVar = (name) => /^(NEXT_PUBLIC_)?STRIPE_/.test(name);
  * 23/10/2026). A figure git could not give is null, never 0. `run` is spawnSync (a recette may pass
  * its own).
  *
- * "Elsewhere" is asked of the remotes themselves (3.4.17, Bastien Detraz's report of 25/10/2026):
+ * "Elsewhere" is asked of the remotes themselves (3.4.17, a user's report of 25/10/2026):
  * counted against this copy's own idea of its remotes, a deleted remote repository (the usual case
  * of a folder whose cloud is gone), work put aside by `git stash`, or a commit that only a tag
  * carries, all read 0, and the verdict was "deletable without loss" for code that existed nowhere

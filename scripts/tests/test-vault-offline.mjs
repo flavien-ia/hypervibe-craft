@@ -2,7 +2,7 @@
 // test-vault-offline.mjs - Without internet, the vault's window says so: it never reads a network
 // that is down as a wrong master password (scripts/vault/offline.mjs, interactive.mjs, launch.mjs).
 //
-// On 18/11/2026, offline, Flavien typed his RIGHT master password three times and the window answered
+// On 18/11/2026, offline, the author typed the RIGHT master password three times and the window answered
 // "Master password incorrect" three times. This recette holds, from what bw 2026.4.2 REALLY printed
 // with its server out of reach (fixtures/bw-offline.json): the reading of a failure (network,
 // password, no account), the server asked before anything is typed and again after a failure, a

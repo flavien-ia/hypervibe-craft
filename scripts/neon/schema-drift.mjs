@@ -8,7 +8,7 @@
 // With `--force` (which the setup scripts pass, to get past the interactive
 // prompt), drizzle-kit accepts those data-loss statements without asking, and
 // it also TRUNCATES a populated table when a NOT NULL column without a default
-// is added to it. Real case: studio-entremondes, 2026-08-30, an `api_token`
+// is added to it. Real case: a project, 2026-08-30, an `api_token`
 // column present in the database and missing from schema.ts was one push away
 // from being dropped.
 //

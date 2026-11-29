@@ -361,7 +361,7 @@ export default function HomePage() {
 
 **Variants - the `sidebar` slot accepts anything**:
 
-- **Map + navigable list** (Street Le Mans case): `sidebar={<FilterListPanel items={…} />}` - a client component with filters + item cards + selection synced with the map pins (via props/state lifted up).
+- **Map + navigable list** (a local guide, for instance): `sidebar={<FilterListPanel items={…} />}` - a client component with filters + item cards + selection synced with the map pins (via props/state lifted up).
 - **Map + filters only (no list)**: `sidebar={<FilterBar />}` - just chips/dropdowns that filter the markers, no list. Narrow sidebar, maybe `sidebarWidth={280}`.
 - **Map + search panel**: `sidebar={<SearchPanel onPick={…} />}` - an address search input + results as a list.
 - **Map + timeline**: `sidebar={<TimelineSlider years={…} />}` - a slider that filters by year/era. Often you will prefer to put the slider in `position: absolute` over the map rather than in the sidebar - in that case, do NOT include a sidebar and place the overlay directly in the map column (see below).

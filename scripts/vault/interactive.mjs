@@ -281,7 +281,7 @@ async function doUnlock() {
   // password), and an endless prompt would only hide it.
   //
   // What failed is read in what bw said and in the server asked again (offline.mjs, tryAttempts): a
-  // network never counts as a try and never shows as a wrong password (Flavien, 18/11/2026: three
+  // network never counts as a try and never shows as a wrong password (the author, 18/11/2026: three
   // right master passwords refused, offline).
   const token = await tryAttempts({
     max: MAX_ATTEMPTS,

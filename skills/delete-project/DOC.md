@@ -44,7 +44,7 @@ Hypervibe runs a parallel scan over **17 surfaces** to identify everything that 
 
 The scan also detects **third-party services** plugged in outside the Hypervibe stack (Sentry, OpenAI, Mapbox, Notion, etc.) by analyzing your environment variables.
 
-Matching is precise to the word: each resource is attributed to the most specific project (deleting `street` touches nothing that belongs to `street-cool`), and the shared clock that runs your backups and scheduled tasks is never listed.
+Matching is precise to the word: each resource is attributed to the most specific project (deleting `bistro` touches nothing that belongs to `bistro-chic`), and the shared clock that runs your backups and scheduled tasks is never listed.
 
 On Vercel, the site is looked for in **all your teams** (the free team Vercel creates for everyone, your company's, a client's), and designated by its id and its team, not only by its name. If two of your sites bear the same name in two different teams, Hypervibe asks you which one to delete instead of picking for you.
 

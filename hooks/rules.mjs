@@ -1883,7 +1883,7 @@ const exposesOrRenames = (fields) => fields.some((f) => /^visibility=public$/i.t
 
 /** A repository created through the API, and public. GitHub makes it public unless the body says
  *  otherwise: `private` defaults to false for POST user/repos and POST orgs/{org}/repos (REST
- *  reference, version 2026-03-10, read on 12/10/2026; found by Bastien Detraz on 10/10/2026, where
+ *  reference, version 2026-03-10, read on 12/10/2026; found by a user on 10/10/2026, where
  *  the rule asked only when "public" was written out). So a creation asks unless it says private:
  *  `private=true`, or, for an organisation's (the only one of the two that documents
  *  `visibility`), a visibility of private or internal. A `visibility=public` asks whatever else is

@@ -220,7 +220,7 @@ If a service has a non-null `breakdown` **AND** the cap is more than 70% used: s
 
 > Neon detail per project (by storage usage):
 > - hypervibe: 0,054 GB · 5,1 h compute
-> - hypernewsletter: 0,038 GB · 2,9 h compute
+> - acme-crm: 0,038 GB · 2,9 h compute
 > - ...
 
 If nothing is in the ⚠️ or 🔴 zone, do not show the breakdown (useless info).

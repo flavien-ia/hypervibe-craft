@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // test-db-reads-rule.mjs - The project rule « Lectures en base », rewritten in 3.4.16 / 2.4.15 from
-// what Bastien Detraz measured on a real account on a paid plan (mail of 22/10/2026):
+// what a user measured on a real account on a paid plan (mail of 22/10/2026):
 //   - the costliest reads went through `findFirst` without columns (530 kB a row to check an
 //     owner, 2.1 GB in three weeks): the rule names findFirst, findMany and .select();
 //   - a page's `revalidate` protects nothing once its tree reads the request (the session, a CSP

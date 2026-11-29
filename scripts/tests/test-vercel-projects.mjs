@@ -234,6 +234,16 @@ console.log("\nSupprimer par la CLI quand le jeton est refusé");
   egal("et répond oui à la confirmation", rm[0]?.input, "y\n");
 }
 
+console.log("\nUne CLI 66 ou plus récente : la suppression nomme le projet");
+{
+  const state = compte({ tokenValid: false });
+  state.cliVersion = "67.0.0";
+  const r = await deleteProject(contexte(state), { id: "prj_HOMO_FREE", name: "atelier", teamId: "team_FREE" });
+  egal("supprimé par la CLI", r.via, "cli");
+  const rm = appelsRm(state);
+  verifier("elle nomme le projet (--confirm-name), la seule approbation qu'un agent puisse donner depuis la 66", rm[0]?.args.join(" ") === "project rm atelier --scope team_FREE --confirm-name atelier", rm[0]?.args.join(" "));
+}
+
 console.log("\nUne confirmation refusée n'est pas une suppression");
 {
   const state = compte({ tokenValid: false });

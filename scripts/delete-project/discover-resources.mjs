@@ -223,7 +223,7 @@ async function scanNeon() {
     const data = await httpJson(url, { headers: { Authorization: `Bearer ${NEON_API_KEY}` } });
     if (data.__error) return { found: false, error: data.__error };
     // allNames feeds the ownership post-pass: the ?search= response also
-    // returns sibling projects (searching "street" returns "street-cool").
+    // returns sibling projects (searching "bistro" returns "bistro-chic").
     const allNames = (data.projects || []).map((p) => p.name);
     const projects = (data.projects || []).filter((p) => tokenMatches(PROJECT_LOWER, p.name));
     if (projects.length === 0) return { found: false, allNames };
@@ -739,8 +739,8 @@ function scanMemory() {
         let content = "";
         try { content = readFileSync(join(memDir, f), "utf8"); } catch { continue; }
         // Word-boundary matching with _ normalized to -, so the memory slug
-        // convention (project_street_cool.md) matches the project street-cool
-        // without "street" claiming it.
+        // convention (project_bistro_chic.md) matches the project bistro-chic
+        // without "bistro" claiming it.
         const fileMatch = tokenMatches(PROJECT_LOWER, f);
         const contentMentions = tokenMatchCount(PROJECT_LOWER, content);
         if (fileMatch || contentMentions > 0) {
@@ -814,7 +814,7 @@ const [
 
 // ─── ownership post-pass (precision guard) ─────────────────────────────────
 // Word-boundary matching alone still confuses sibling projects sharing a
-// prefix: deleting "street" must not sweep up "street-cool-db". Build the set
+// prefix: deleting "bistro" must not sweep up "bistro-chic-db". Build the set
 // of OTHER known project names (shared-worker registry, sibling directories,
 // Neon + Vercel project lists) and re-attribute every matched resource to the
 // most specific owner. Claimed items move to a per-section `excluded` array

@@ -194,7 +194,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - `className={geist.variable}` on the `<html>` (if Geist)
 - Any global `metadata` that was in the root layout (title, openGraph, etc.) -> merged into the `generateMetadata` of `[locale]/layout.tsx`
 
-The script has already put the essentials: `NextIntlClientProvider`, `setRequestLocale`, `notFound()` check, `generateStaticParams`, and `metadataBase`. **Do NOT add `alternates` (canonical/hreflang) to this layout** - layout metadata is inherited by every child page, so all pages would canonicalize to the home and Google would treat the whole site as duplicates of it (bug shipped to hyperprompt/hyperarme before this rule). Canonical + hreflang go per page: see Step 5bis.
+The script has already put the essentials: `NextIntlClientProvider`, `setRequestLocale`, `notFound()` check, `generateStaticParams`, and `metadataBase`. **Do NOT add `alternates` (canonical/hreflang) to this layout** - layout metadata is inherited by every child page, so all pages would canonicalize to the home and Google would treat the whole site as duplicates of it (bug shipped to two projects before this rule). Canonical + hreflang go per page: see Step 5bis.
 
 ## Step 5 - Extract and translate the existing content (never ask, always do)
 

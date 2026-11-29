@@ -506,6 +506,19 @@ function escapeArg(s) {
   return `'${s.replace(/'/g, "'\\''")}'`;
 }
 
+// How a removal is approved, read once from the CLI's version (29/11/2026): from Vercel CLI 66
+// (18/11/2026) a removal run by an agent refuses `--yes` ("confirmation_required") and takes
+// `--confirm-name <the variable's name>`, an option the CLI did not know before 66.
+let removalApproval = null;
+async function approveRemoval(name) {
+  if (removalApproval === null) {
+    const v = await runVercel("vercel --version");
+    const major = Number(/(\d+)\.\d+\.\d+/.exec(`${v.stdout}\n${v.stderr}`)?.[1] ?? 0);
+    removalApproval = major >= 66 ? "name" : "yes";
+  }
+  return removalApproval === "name" ? `--confirm-name ${name}` : "--yes";
+}
+
 function runVercel(cmdStr, stdinValue = null) {
   return new Promise((resolve) => {
     const child = spawn(cmdStr, {
@@ -535,7 +548,7 @@ async function pushViaCli(key, value, writeTargets) {
   // Only touch the write-target environments. `vercel env rm` is a no-op if
   // the var doesn't exist, so we don't gate on existence.
   for (const env of writeTargets) {
-    const rm = await runVercel(`vercel env rm ${k} ${env} --yes`);
+    const rm = await runVercel(`vercel env rm ${k} ${env} ${await approveRemoval(k)}`);
     if (rm.code === 0) replaced = true;
     // For preview, the CLI has a quirk: it prompts for a git branch even with
     // a value piped in. Passing `""` as the 3rd positional arg means
@@ -565,7 +578,7 @@ async function removeViaCli(key, targets) {
   const k = escapeArg(key);
   let removed = 0;
   for (const env of targets) {
-    const rm = await runVercel(`vercel env rm ${k} ${env} --yes`);
+    const rm = await runVercel(`vercel env rm ${k} ${env} ${await approveRemoval(k)}`);
     if (rm.code === 0) {
       removed += 1;
       continue;

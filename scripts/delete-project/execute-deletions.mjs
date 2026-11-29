@@ -123,7 +123,7 @@ if (!CONFIRM || CONFIRM.trim().toLowerCase() !== String(PROJECT).trim().toLowerC
 }
 const CF_ACCOUNT_ID = inventory.cloudflareAccountId;
 // Sibling project names computed at discovery time (disambiguation of shared
-// prefixes, e.g. "street" vs "street-cool").
+// prefixes, e.g. "bistro" vs "bistro-chic").
 const OWNER_CANDIDATES = Array.isArray(inventory.ownerCandidates) ? inventory.ownerCandidates : [];
 
 // ─── env ───────────────────────────────────────────────────────────────────

@@ -2,8 +2,8 @@
 // (discover-resources.mjs, execute-deletions.mjs) and by the /bootstrap name
 // collision guard (check-name-collision.mjs). The naive
 // `String.includes(project)` used to sweep up resources of OTHER projects:
-// deleting "art" matched "smart-app", deleting "street" matched everything of
-// "street-cool", and a project named "hypervibe" would have matched the
+// deleting "art" matched "smart-app", deleting "bistro" matched everything of
+// "bistro-chic", and a project named "hypervibe" would have matched the
 // shared "hypervibe-jobs" worker. The bootstrap guard reuses the same
 // primitives so both skills agree on what "collides" means.
 //
@@ -12,17 +12,17 @@
 //   tokenMatches(project, s)
 //     True when `project` appears in `s` as a whole token, delimited by
 //     non-alphanumeric characters (start/end count as boundaries). "_" is
-//     normalized to "-" on both sides, so "street-cool" also matches
-//     "project_street_cool.md". "art" no longer matches "cartel"/"smart-app",
-//     but "street" still matches "street-backups" (derived resources keep
+//     normalized to "-" on both sides, so "bistro-chic" also matches
+//     "project_bistro_chic.md". "art" no longer matches "cartel"/"smart-app",
+//     but "bistro" still matches "bistro-backups" (derived resources keep
 //     matching, that is the recall we want).
 //
 //   moreSpecificOwner(project, s, candidates)
 //     The disambiguation step for sibling projects sharing a prefix: returns
 //     the LONGEST candidate project name (from `candidates`) that also
 //     token-matches `s` and is strictly longer than `project`, or null.
-//     When deleting "street", "street-cool-db" is claimed by the known
-//     project "street-cool" and must be left untouched.
+//     When deleting "bistro", "bistro-chic-db" is claimed by the known
+//     project "bistro-chic" and must be left untouched.
 
 export function normalizeName(s) {
   return String(s || "").toLowerCase().replace(/_/g, "-");

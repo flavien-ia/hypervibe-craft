@@ -27,7 +27,7 @@
 //   - the route may change without notice: an answer that is neither a refusal of the account's key
 //     (401) nor a limit (429) is the route refusing (`fallback: true` on the error): the caller then
 //     falls back on the key a person makes in Brevo's console, so that nothing blocks them
-//     (Flavien's decision D1 of 22/11/2026).
+//     (the author's decision D1 of 22/11/2026).
 //
 // Recettes only: HYPERVIBE_BREVO_API, a fake Brevo on the loopback (any other address is ignored).
 

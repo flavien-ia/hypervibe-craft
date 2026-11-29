@@ -58,8 +58,8 @@ for (const name of ["account", "organisation"]) {
   const zs = LISTS[name].find((p) => p.group === "Zone Settings");
   check(`${name} : « Zone · Zone Settings · Edit », la clé zone_settings / edit qu'il faut pour activer Email Routing par l'API`, zs?.scope === "Zone" && zs.level === "Edit" && JSON.stringify(keyOf(zs.cfLabel)) === '{"key":"zone_settings","type":"edit"}' && linesOf(name).includes("Zone · Zone Settings · Edit"));
 }
-const one = new URL(tokenPage("project-r2", { name: "atelier-liza", accountId: "0123456789abcdef0123456789abcdef" }));
-check("la clé d'un projet : une seule ligne, limitée au compte donné, au nom du projet", JSON.parse(one.searchParams.get("permissionGroupKeys")).length === 1 && one.searchParams.get("accountId") === "0123456789abcdef0123456789abcdef" && one.searchParams.get("name") === "atelier-liza");
+const one = new URL(tokenPage("project-r2", { name: "acme-shop", accountId: "0123456789abcdef0123456789abcdef" }));
+check("la clé d'un projet : une seule ligne, limitée au compte donné, au nom du projet", JSON.parse(one.searchParams.get("permissionGroupKeys")).length === 1 && one.searchParams.get("accountId") === "0123456789abcdef0123456789abcdef" && one.searchParams.get("name") === "acme-shop");
 let badId = false;
 try { tokenPage("project-r2", { accountId: "x&zoneId=1" }); } catch { badId = true; }
 check("un identifiant de compte qui n'en est pas un est refusé (rien ne s'ajoute à l'adresse)", badId);

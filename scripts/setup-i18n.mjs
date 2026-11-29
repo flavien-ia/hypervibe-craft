@@ -160,7 +160,7 @@ actions.push(`✓ ${join(webDir, "src/lib/site-url.ts")}: ${ensureSiteUrl(webDir
 // canonical/hreflang MUST be set per page, never in a layout: Next.js
 // inherits layout metadata, so a layout-level `alternates` makes every
 // child page canonicalize to the same URL (Google then treats all pages
-// as duplicates of the home - bug shipped to hyperprompt/hyperarme).
+// as duplicates of the home - bug shipped to two projects).
 writeFileSync(
   join(i18nDir, "metadata.ts"),
   `import { siteUrl } from "~/lib/site-url";
@@ -298,7 +298,7 @@ actions.push(`✓ ${join(localeAppDir, "layout.tsx")}`);
 // ─── 4bis. 404 pattern: [locale]/[...rest] catch-all + not-found ─────
 // Without a catch-all under [locale], unknown URLs match NO route, so the
 // [locale]/not-found.tsx is never rendered and Next.js serves its default
-// bare 404 in production (bug seen on hyperprompt/hyperarme/plus33).
+// bare 404 in production (bug seen on three projects).
 const restDir = join(localeAppDir, "[...rest]");
 mkdirSync(restDir, { recursive: true });
 writeFileSync(

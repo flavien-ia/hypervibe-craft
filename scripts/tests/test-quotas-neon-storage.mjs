@@ -5,7 +5,7 @@
 //
 // The project's own size counters (synthetic_storage_size, data_storage_bytes_hour) are legacy
 // ones: 0 on a usage-based plan (a Launch account whose largest main branch held 312 MB, shown as
-// 0 GB: Bastien Detraz, 22/10/2026), and 0 on the 17 projects of a free account on 16/10/2026,
+// 0 GB: a user's report, 22/10/2026), and 0 on the 17 projects of a free account on 16/10/2026,
 // full databases included, behind a green 0 % (hypervibe-learn). What must hold:
 //   1. every project is measured on its branches: the sum of their logical_size ("The Free plan
 //      caps storage per project based on logical_size across branches", Neon, read on 23/10/2026);

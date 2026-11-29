@@ -4,7 +4,7 @@
 // Before creating a project, verify the proposed name does not TOKEN-collide
 // with an existing project on this account. A collision is exactly what forces
 // /delete-project to fall back on its (imperfect) ownership heuristic later:
-// deleting "street" would otherwise sweep up everything of "street-cool". We
+// deleting "bistro" would otherwise sweep up everything of "bistro-chic". We
 // catch it at creation, where it is cheap to fix, and propose token-disjoint
 // alternatives when the name can be auto-disambiguated.
 //
@@ -26,11 +26,11 @@
 // --name).
 //
 //   {
-//     "proposed": "street",
-//     "normalized": "street",
+//     "proposed": "bistro",
+//     "normalized": "bistro",
 //     "status": "ok" | "exact" | "subset" | "superset" | "both",
-//     "collisions": [ { "name": "street-cool", "relation": "proposed-is-subset-of" } ],
-//     "suggestions": ["street-app", "street-web"],
+//     "collisions": [ { "name": "bistro-chic", "relation": "proposed-is-subset-of" } ],
+//     "suggestions": ["bistro-app", "bistro-web"],
 //     "existingCount": 42,
 //     "sources": { "registry": true, "siblings": true, "neon": true, "vercel": false },
 //     "notes": [ ... ]

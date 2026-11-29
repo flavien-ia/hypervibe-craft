@@ -70,7 +70,7 @@ function folderOf(payload) {
 // stays as it was, silent, since a wrong list would be worse than none. The decision itself never
 // depends on this: rules.mjs stays pure, and git runs only on a push's question.
 //
-// A forced push also says what the remote loses (3.4.17 / 2.4.16, Bastien Detraz's report of
+// A forced push also says what the remote loses (3.4.17 / 2.4.16, a user's report of
 // 25/10/2026): for `git push --force origin main`, the list said what leaves (`origin/main..main`),
 // never the commits the remote branch loses (`main..origin/main`), and the "yes" covered a push that
 // looked ordinary. For `--force`, `-f`, `--force-with-lease` (with or without a value) and a `+`
