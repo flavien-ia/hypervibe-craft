@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// test-email-key.mjs - A project's own sending key, never the account's (3.4.16, Jérôme
-// Carfantan's mail of 21/10/2026).
+// test-email-key.mjs - A project's own sending key, never the account's (3.4.16, a user's
+// mail of 21/10/2026).
 //
 // Until 3.4.15 /add-email copied the email account's key (a Resend "Full Access" key, the Brevo
 // account's key) into every project's .env and hosting: one .env seen, and the whole account was

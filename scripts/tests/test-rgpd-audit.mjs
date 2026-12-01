@@ -78,7 +78,7 @@ console.log("── What a piece of code reaches, and what it only points at ─
 }
 
 console.log("\n── A project connected to services the old audit could not see ──");
-const malo = project({
+const sample = project({
   "package.json": {
     dependencies: {
       next: "15.0.0",
@@ -125,7 +125,7 @@ const malo = project({
     { key: "foobar", name: "Foobar SAS", detect: { hosts: ["foobar.io"], env: ["FOOBAR_API_KEY"] } },
   ],
 });
-const a = audit(malo);
+const a = audit(sample);
 check("the audit runs", !a.error, a.error);
 for (const k of ["sentry", "upstash", "vercel-speed-insights"]) {
   check(`${k} is detected`, a.detected?.[k] === true, JSON.stringify(a.evidence));
@@ -154,18 +154,18 @@ check("placeholder images are set apart, with the reason", !hosts.includes("pics
 
 console.log("\n── A signal set aside with its reason does not come back ──");
 {
-  const noReason = spawnSync(process.execPath, [REVIEW, "add", "--kind", "host", "--value", "api.github.com"], { cwd: malo, encoding: "utf8" });
+  const noReason = spawnSync(process.execPath, [REVIEW, "add", "--kind", "host", "--value", "api.github.com"], { cwd: sample, encoding: "utf8" });
   check("setting aside without a reason is refused", noReason.status === 2);
-  const ok = spawnSync(process.execPath, [REVIEW, "add", "--kind", "host", "--value", "api.github.com", "--reason", "public GitHub API read at build time, no visitor data sent"], { cwd: malo, encoding: "utf8" });
+  const ok = spawnSync(process.execPath, [REVIEW, "add", "--kind", "host", "--value", "api.github.com", "--reason", "public GitHub API read at build time, no visitor data sent"], { cwd: sample, encoding: "utf8" });
   check("setting aside with a reason is recorded", ok.status === 0, ok.stderr);
-  const saved = JSON.parse(readFileSync(join(malo, ".hypervibe", "privacy-review.json"), "utf8"));
+  const saved = JSON.parse(readFileSync(join(sample, ".hypervibe", "privacy-review.json"), "utf8"));
   check("in the project's own file, dated", saved.reviewed?.[0]?.value === "api.github.com" && /^\d{4}-\d{2}-\d{2}$/.test(saved.reviewed?.[0]?.reviewedAt ?? ""));
-  const b = audit(malo);
+  const b = audit(sample);
   check("the next audit lists it as reviewed, not to identify", !values(b.unidentified, "host").includes("api.github.com") && b.reviewed?.some((r) => r.value === "api.github.com" && r.reason.includes("GitHub")));
-  const back = spawnSync(process.execPath, [REVIEW, "remove", "--kind", "host", "--value", "api.github.com"], { cwd: malo, encoding: "utf8" });
-  check("removing it brings the question back", back.status === 0 && values(audit(malo).unidentified, "host").includes("api.github.com"));
+  const back = spawnSync(process.execPath, [REVIEW, "remove", "--kind", "host", "--value", "api.github.com"], { cwd: sample, encoding: "utf8" });
+  check("removing it brings the question back", back.status === 0 && values(audit(sample).unidentified, "host").includes("api.github.com"));
 }
-rmSync(malo, { recursive: true, force: true });
+rmSync(sample, { recursive: true, force: true });
 
 console.log("\n── R2 and a bare project ──");
 {

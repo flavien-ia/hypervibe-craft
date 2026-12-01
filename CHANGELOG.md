@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.4.37 (1er décembre 2026)
+
+### Améliorations
+- **Premier démarrage sur un PC Windows sans Git** : `/start` installe de nouveau Node tout seul. Depuis la 3.4.26, sur un ordinateur où ni Git ni Node n'étaient encore installés, le garde-fou ne pouvait pas démarrer et Claude Code refusait alors toutes les commandes, y compris celle qui installe Node. Le garde-fou laisse désormais passer quand Node manque, et reprend son rôle dès que Node est là.
+
 ## v3.4.36 (29 novembre 2026)
 
 ### Améliorations

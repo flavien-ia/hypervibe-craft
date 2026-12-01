@@ -129,7 +129,7 @@ check("... et pose le routeur de contact s'il manque, par le seul mode qui ne fa
   check("... les copies de travail d'un dépôt : UN projet, la copie de la branche qui se déploie d'abord, les autres avec leur branche", /\*\*A project with `copies`\*\*/.test(step) && /it is ONE project, never one line per folder/.test(step) && /`productionBranch`/.test(step) && /When `productionBranch` is null/.test(step));
   check("... l'ancien filtre réparé dans le même passage, avec --redirects sur les trois appels du script", /--scan --cwd "\$\(pwd\)" --redirects/.test(step) && /--project-dir "<project folder>" --redirects --login-limit` \(writes nothing\)/.test(step) && /--project-dir "<project folder>" --write --redirects/.test(step) && /The same pass repairs a second defect, in the same projects and with the same agreement/.test(step));
   check("... annoncé avant d'écrire (les fichiers en fix: auto), compté dans la liste (counts.redirect)", /each file of `openRedirect` with `fix: "auto"`/.test(step) && /when `counts\.redirect` is above 0/.test(step) && /A trapped link can send someone, right after they sign in, to another site/.test(step));
-  // Cas mixte relevé par Bastien le 03/11/2026 sur la 3.4.23 : formulaire réparé, route retouchée à la main.
+  // Cas mixte relevé par un utilisateur le 03/11/2026 sur la 3.4.23 : formulaire réparé, route retouchée à la main.
   check("... le cas mixte (formulaire auto, route ou authorize() manual) dit que le message restera trompeur", /a form with `fix: "auto"` while its route or its `authorize\(\)` is `manual`/.test(step) && /instead of "too many attempts"/.test(step));
   check("... une ligne retouchée à la main (fix: manual, kind: redirect) jamais réécrite, renvoyée à /security", /A line with `fix: "manual"`[^\n]*is never rewritten by this step, it is only said/.test(step) && /`\/security` in this project fixes it/.test(step) && /An entry with `kind: "redirect"`[^\n]*is not corrected in this step/.test(step) && /then the lines left to `\/security` below \(`openRedirect`, then `loginLimit`\), then go on/.test(step));
   const doc = read("skills/update-hypervibe/DOC.md");
@@ -138,7 +138,7 @@ check("... et pose le routeur de contact s'il manque, par le seul mode qui ne fa
 
 // 3.4.20: a project's `needed` is the one of the copy offered first, and its other working copies
 // that still have the old pages are said apart, one line per project, never offered for writing nor
-// for removal (Bastien, 28/10/2026: five old copies of branches already merged kept a repaired
+// for removal (a user's report, 28/10/2026: five old copies of branches already merged kept a repaired
 // project "to repair", and the warning was no longer read).
 {
   const u = read("skills/update-hypervibe/SKILL.md").replace(/\r\n/g, "\n");

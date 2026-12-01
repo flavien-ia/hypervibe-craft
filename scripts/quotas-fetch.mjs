@@ -289,8 +289,8 @@ async function fetchNeon() {
   // logical_size of its branches ("The Free plan caps storage per project based on logical_size
   // across branches", "Sum across branches to get total project storage": Neon's usage and cost
   // calculations, read on 23/10/2026). The project's own figure (synthetic_storage_size) is a
-  // legacy counter: 0 on a usage-based plan (312 MB of a Launch account shown as 0 GB, Bastien
-  // Detraz, 22/10/2026), and 0 on the 17 projects of a free account on 16/10/2026, full databases
+  // legacy counter: 0 on a usage-based plan (312 MB of a Launch account shown as 0 GB, a user's
+  // report, 22/10/2026), and 0 on the 17 projects of a free account on 16/10/2026, full databases
   // included, behind a green 0 %. It is only a fallback now, when the branches do not answer.
   // A size read nowhere is said, never shown as 0 GB.
   const sizes = [];

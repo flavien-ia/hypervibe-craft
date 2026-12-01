@@ -214,6 +214,11 @@ check(
     JSON.stringify(pre).includes("guard-bash.mjs") &&
       JSON.stringify(pre).includes("CLAUDE_PLUGIN_ROOT"),
   );
+  check(
+    "sa commande finit par « ; exit 0 » : sans Git Bash, Claude Code la lance par PowerShell et y traite tout echec comme un refus ; sans Node, le garde-fou bloquait alors toutes les commandes, y compris celle de /start qui installe Node (3.4.37)",
+    pre.length >= 1 && pre.every((e) => (e.hooks ?? []).every((x) => /guard-bash\.mjs\\?"; exit 0$/.test(x.command))),
+    JSON.stringify(pre.map((e) => (e.hooks ?? []).map((x) => x.command))),
+  );
 }
 
 // ── « Fail-open » ────────────────────────────────────────────────────

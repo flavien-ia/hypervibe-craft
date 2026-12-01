@@ -711,7 +711,7 @@ try {
     const atelier = (R.scan({ cwd: join(s, "seul"), home: join(s, "profil-vide") }).projects ?? []).find((p) => /atelier/.test(p.dir)) ?? {};
     check("sans branche de production lue : le needed est celui du dossier principal (firstCopy: main), l'autre copie comparée à sa branche", atelier.firstCopy === "main" && atelier.needed === true && atelier.otherCopies?.length === 1 && atelier.otherCopies[0].containedIn === "maquette" && atelier.otherCopies[0].state === "merged", JSON.stringify({ f: atelier.firstCopy, n: atelier.needed, o: atelier.otherCopies }));
 
-    // 3.4.20, Bastien on macOS: a copy found through worktrees/*/gitdir came back as git wrote it (its
+    // 3.4.20, a user on macOS: a copy found through worktrees/*/gitdir came back as git wrote it (its
     // real path, /private/var/...) and the others as the scan met them (/var/...). Reproduced here by
     // a link (a junction under Windows): the repository and its hidden copy made by their real path,
     // the scan run through the link.

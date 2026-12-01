@@ -25,7 +25,7 @@ import path from "node:path";
 export function placeDuPlugin(pluginRoot, name, chemins = path) {
   const racine = chemins.resolve(String(pluginRoot || ""));
   // Cut on both separators, whatever the system: path.basename only cuts on "/" under POSIX, and
-  // a Windows path read on macOS came back whole (recette red on a Mac, reported by Bastien, 3.4.22).
+  // a Windows path read on macOS came back whole (recette red on a Mac, a user's report, 3.4.22).
   const brut = racine.split(/[\\/]+/).filter(Boolean);
   const dernier = brut[brut.length - 1] ?? "";
   if (brut[brut.length - 3] === "marketplaces" && dernier === name) {
