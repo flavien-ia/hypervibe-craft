@@ -12,6 +12,11 @@
     ],
     "antigravity": [
       "update-hypervibe"
+    ],
+    "vibe": [
+      "update-hypervibe",
+      "add-routine",
+      "_create-routine"
     ]
   }
 }
