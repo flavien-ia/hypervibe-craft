@@ -16,7 +16,7 @@ The deletion happens in **4 phases**, with an explicit validation point at each 
 
 **Phase 1: Identification + big warning**
 
-1. Hypervibe asks you for the exact name of the project to delete (if not already provided as an argument).
+1. Hypervibe finds which project you mean: the name you gave, or the project of the folder you are in. It asks only when it cannot tell, and lists the projects to choose from when several match.
 2. A full-screen warning is displayed, listing everything that will be deleted: data, backups, the live site, stored files, any paid subscriptions.
 3. **First confirmation**: Hypervibe offers you 3 options:
   - Yes, I confirm the permanent deletion

@@ -26,6 +26,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/push-env-vars.mjs" "KEY1=value1" "KEY2=v
 
 Pass each `KEY=VALUE` as a single shell-quoted argument. The script splits on the first `=` only, so values containing `=` are preserved.
 
+**A secret the person still has to fetch does not come through here**: a key of this project made in a provider's console (a Stripe key, an email key, an OAuth secret) is typed into the masked window of `_collect-secret` (`launch.mjs collect-env`), which hands it to this script itself, so that it never crosses the conversation. This helper is for values that already exist: generated here, read from the vault, or already in the project's `.env`.
+
 **A secret never goes as an argument**: an argument can be read in the process list by anything running on the machine. It goes on the standard input, one `KEY=VALUE` per line, from where it already is, never typed nor shown:
 
 ```bash

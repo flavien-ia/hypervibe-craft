@@ -170,6 +170,7 @@ node "$VAULT" get RESEND api_key >/dev/null 2>&1; RC=$?
   ```bash
   node "${CLAUDE_SKILL_DIR}/../../scripts/vault/launch.mjs" add --lang <LANG> --name RESEND --service Resend --fields "api_key:secret"
   ```
+  Run this window **in the background** (`run_in_background`): the person is about to make the key in Resend's console, which takes minutes. The conversation stays open for their questions; go on when the command has ended, on its exit code (`_collect-secret`).
   Then retry the `get`.
 
 ⚠️ This is the ACCOUNT's key: it never goes into the project. `scripts/email-key.mjs mint` reads it from the vault in its own process to make the project's key (Step 2b), which is why it must be there BEFORE.
@@ -192,6 +193,7 @@ node "$VAULT" get BREVO api_key >/dev/null 2>&1; RC=$?
   ```bash
   node "${CLAUDE_SKILL_DIR}/../../scripts/vault/launch.mjs" add --lang <LANG> --name BREVO --service Brevo --fields "api_key:secret"
   ```
+  Run this window **in the background** (`run_in_background`): the person is about to make the key in Brevo's console, which takes minutes. The conversation stays open for their questions; go on when the command has ended, on its exit code (`_collect-secret`).
   Then retry the `get`.
 
 ⚠️ This is the ACCOUNT's key: it never goes into the project. The scripts read it from the vault in their own process for the senders (Step 6) and to make the project's sending application (Step 2b), which is why it must be there BEFORE.
@@ -203,6 +205,8 @@ For Brevo, the script needs `--brevo-sender <email>`. By default, **ask the user
 ### Is it for a contact form?
 
 The script writes a contact form's back-end (the `contact.send` procedure) unless told otherwise. When the email is wanted for something else (the user or the calling skill said so: password resets, notifications, a newsletter), it is added for nothing: pass `--no-contact-router` at Step 3, and do not propose the contact page at Step 7. It can be added later: the contact page puts it in place itself.
+
+Whatever the sending is for, one rule holds for every public form (it is also written in the project's CLAUDE.md): **never send an email to the address typed in the form while that address is not verified.** The message goes to the site's owner, or else one single confirmation link leaves, with no free text, through `rateLimitedProcedure`. A form that mails what was typed to the address that was typed lets anyone make the site write to a third party, under the site's own domain.
 
 For Resend, no need - by default the script writes `RESEND_FROM_EMAIL=onboarding@resend.dev` (test sender) and we ask at Step 6 whether the user wants a custom domain.
 
@@ -249,6 +253,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/vault/launch.mjs" collect-env --lang <LA
   --keys "BREVO_API_KEY:secret" --project-dir "<WEB_DIR>" --url "https://app.brevo.com/settings/keys/api"
 node "${CLAUDE_SKILL_DIR}/../../scripts/email-key.mjs" record --project-dir "<WEB_DIR>" --provider brevo --key-name "<PROJECT_NAME>"
 ```
+
+Run the two commands together **in the background** (`run_in_background`): the person makes the key in Brevo's console while the window waits, and the conversation stays open for their questions. Go on when they have ended, on their exit codes (`_collect-secret`).
 
 - `collect-env` non-zero → the user cancelled: stop there, say so.
 - `record` exit 5 with `holds: "account"` → the user pasted the ACCOUNT's key: say so plainly, and redo the window with a key made for the project (it is already in `.env`: the window replaces it).

@@ -9,7 +9,9 @@
 //   - an API call without teamId lands on the DEFAULT TEAM of a current
 //     ("northstar") account, and a current account refuses its personal scope;
 //   - `project rm` prompts for any name, existing or not, and a refused
-//     prompt exits 0.
+//     prompt exits 0;
+//   - from CLI 68 the command is `project delete` (`rm` an alias), read in the
+//     CLI's command table on 2026-12-05; an older CLI knows no `delete`.
 // Launched as a program (the `vercel` stand-in of test-vercel-projects.mjs),
 // it plays the CLI on the state file named by FAKE_VERCEL_STATE, and records
 // every call in it.
@@ -138,7 +140,10 @@ export function fakeCli(state, args, input = "") {
     const hint = next ? `\nTo display the next page, run \`vercel project ls --next ${next}\`\n` : "\n";
     return out("", `Vercel CLI 59.0.0\n> Projects found under ${s.label}\n\n  Project Name   Latest Production URL   Updated\n${rows}\n${hint}`);
   }
-  if (a0 === "project" && (a1 === "rm" || a1 === "remove")) {
+  // `delete` is the command's name from CLI 68, `rm`, `del` and `remove` its aliases; an older CLI
+  // knows no `delete` and answers its usual "unexpected command" below.
+  const major = Number(/^(\d+)\./.exec(state.cliVersion ?? "59.0.0")?.[1] ?? 0);
+  if (a0 === "project" && (a1 === "rm" || a1 === "remove" || ((a1 === "delete" || a1 === "del") && major >= 68))) {
     const name = args[2];
     const prompt = `The project ${name} will be removed permanently.\n? Are you sure? (y/N) `;
     if (state.rmIgnoresInput || !/^y/i.test(input)) return out("> User abort\n", prompt);

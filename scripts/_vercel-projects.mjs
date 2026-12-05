@@ -445,13 +445,16 @@ async function deleteWithCli(ctx, target) {
   if (current.status === "found") name = current.project.name;
   // "unknown" (a CLI that cannot list in JSON): the recorded name with an
   // explicit scope still designates one project, names being unique per scope.
-  const args = ["project", "rm", name];
-  if (scope.arg) args.push("--scope", scope.arg);
-  // From Vercel CLI 66 (18/11/2026), a deletion run by an agent is refused without
-  // `--confirm-name <the project's name>` (the "y" typed in is no longer an approval); before 66
-  // the option does not exist, and the prompt's "y" approves.
   const version = await ctx.cli("vercel", ["--version"], { input: "", timeout: CLI_TIMEOUT_MS });
   const major = Number(/(\d+)\.\d+\.\d+/.exec(`${version.stdout || ""}\n${version.stderr || ""}`)?.[1] ?? 0);
+  // From Vercel CLI 68 the command is `vercel project delete`: its help names nothing else, and
+  // `rm` is only an alias kept beside it (read in the CLI's own command table, 05/12/2026). Below
+  // 68 the command is `rm`, the only name every older CLI knows.
+  const args = ["project", major >= 68 ? "delete" : "rm", name];
+  if (scope.arg) args.push("--scope", scope.arg);
+  // From Vercel CLI 66 (18/11/2026), a deletion run by an agent is refused without
+  // `--confirm-name <the project's name>` (the "y" typed in is no longer an approval, and `--yes`
+  // is refused to an agent); before 66 the option does not exist, and the prompt's "y" approves.
   if (major >= 66) args.push("--confirm-name", name);
   const r = await ctx.cli("vercel", args, { input: "y\n", timeout: 120000 });
   const output = `${r.stdout || ""}\n${r.stderr || ""}`;

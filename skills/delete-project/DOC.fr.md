@@ -16,7 +16,7 @@ La suppression se fait en **4 phases**, avec un point de validation explicite à
 
 **Phase 1 : Identification + gros avertissement**
 
-1. Hypervibe vous demande le nom exact du projet à supprimer (si pas déjà fourni en argument).
+1. Hypervibe trouve de quel projet vous parlez : le nom que vous avez donné, ou le projet du dossier où vous êtes. Il ne demande que s'il ne peut pas le savoir, et liste les projets au choix quand plusieurs correspondent.
 2. Un avertissement plein écran s'affiche, listant tout ce qui va être supprimé : données, sauvegardes, site en ligne, fichiers stockés, abonnements payants éventuels.
 3. **Première confirmation** : Hypervibe vous propose 3 options :
   - Oui, je confirme la suppression définitive

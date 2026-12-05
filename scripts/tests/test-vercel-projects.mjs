@@ -97,6 +97,7 @@ function contexte(state, { token = GOOD_TOKEN, currentTeam = state.currentTeam }
 
 const existe = (state, id) => state.projects.some((p) => p.id === id);
 const appelsRm = (state) => state.calls.filter((c) => c.via === "cli" && c.args[0] === "project" && c.args[1] === "rm");
+const appelsDelete = (state) => state.calls.filter((c) => c.via === "cli" && c.args[0] === "project" && c.args[1] === "delete");
 
 // ─── 1. Lister tout le compte ──────────────────────────────────────────────
 console.log("\nLister tout le compte, par l'API");
@@ -242,6 +243,29 @@ console.log("\nUne CLI 66 ou plus récente : la suppression nomme le projet");
   egal("supprimé par la CLI", r.via, "cli");
   const rm = appelsRm(state);
   verifier("elle nomme le projet (--confirm-name), la seule approbation qu'un agent puisse donner depuis la 66", rm[0]?.args.join(" ") === "project rm atelier --scope team_FREE --confirm-name atelier", rm[0]?.args.join(" "));
+}
+
+console.log("\nUne CLI 68 ou plus récente : la commande s'appelle delete");
+{
+  const state = compte({ tokenValid: false });
+  state.cliVersion = "68.6.0";
+  const r = await deleteProject(contexte(state), { id: "prj_HOMO_FREE", name: "atelier", teamId: "team_FREE" });
+  egal("supprimé par la CLI", r.via, "cli");
+  egal("et vérifié", r.verified, true);
+  egal("le bon projet est parti", existe(state, "prj_HOMO_FREE"), false);
+  egal("l'homonyme de l'équipe courante est intact", existe(state, "prj_HOMO_PRO"), true);
+  const del = appelsDelete(state);
+  verifier("elle emploie le nom que l'aide de la 68 donne (delete), avec l'équipe et le nom du projet", del[0]?.args.join(" ") === "project delete atelier --scope team_FREE --confirm-name atelier", del[0]?.args.join(" "));
+  egal("une seule commande de suppression, et plus aucun rm", `${del.length}/${appelsRm(state).length}`, "1/0");
+}
+
+console.log("\nUne CLI 67 garde rm : delete n'y existe pas");
+{
+  const state = compte({ tokenValid: false });
+  state.cliVersion = "67.9.9";
+  const r = await deleteProject(contexte(state), { id: "prj_HOMO_FREE", name: "atelier", teamId: "team_FREE" });
+  egal("supprimé par la CLI", r.via, "cli");
+  egal("par rm, sans aucun delete", `${appelsRm(state).length}/${appelsDelete(state).length}`, "1/0");
 }
 
 console.log("\nUne confirmation refusée n'est pas une suppression");

@@ -134,7 +134,7 @@
       "userAgent": null,
       "sources": [
         { "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers", "says": "A product token, with no user agent of its own, that controls whether what Google crawls may train future Gemini models and ground Gemini; it does not affect inclusion nor ranking in Google Search." },
-        { "url": "https://developers.google.com/search/docs/appearance/ai-features", "says": "Limiting AI training and grounding in some of Google's other systems goes through Google-Extended." }
+        { "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls", "says": "Limits how a site's content is used to train and ground certain generative AI products; it is not a ranking signal in Search and does not affect the site's inclusion in Search; it is set in robots.txt." }
       ]
     },
     {

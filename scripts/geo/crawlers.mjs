@@ -16,10 +16,15 @@
 //        in public/robots.txt. Refused while a robot is still "ask"
 //   node crawlers.mjs audit (--url <site address> | --file <robots.txt>)
 //        what a robots.txt says to each robot of the list, the retired names it still carries,
-//        and the robots it does not name (they follow the rules written for all robots)
+//        the robots it does not name (they follow the rules written for all robots), and the
+//        robots named in a group of their own that may read what the group for all robots
+//        closes (`openToNamed`)
 //
 // A robot the rules do not name follows the group written for all robots (`User-agent: *`), so
 // allowing a robot needs no line of its own: only the robots to block get a group (RFC 9309).
+// The other side of the same rule: a robot named in a group of its own follows THAT group and
+// nothing of the one for all robots. A site that closes /admin to `*` and names a robot only to
+// let it in has opened /admin to it.
 //
 // Exit codes: 0 done, 1 an error (a robots.txt that could not be read, a file not found), 2 a
 // decision is missing (a robot still "ask"), 5 usage. One JSON object on stdout.
@@ -132,7 +137,20 @@ export function verdict(parsed, token, path = "/") {
   return { group, allowed: top.some((r) => r.allow) };
 }
 
-/** A robots.txt against the list: each robot's verdict, the retired names it carries. */
+/** The paths the group for all robots closes and that `token`, named in a group of its own, may
+ *  still read. Each closed pattern is tried on one path it matches, with the robot's own rules. */
+function openToNamed(parsed, token) {
+  const closed = parsed.groups.filter((g) => g.agents.includes("*")).flatMap((g) => g.rules).filter((r) => !r.allow && r.path !== "");
+  const paths = [];
+  for (const pattern of new Set(closed.map((r) => r.path))) {
+    const sample = pattern.replace(/\*/g, "").replace(/\$$/, "") || "/";
+    if (!verdict(parsed, "*", sample).allowed && verdict(parsed, token, sample).allowed) paths.push(pattern);
+  }
+  return paths;
+}
+
+/** A robots.txt against the list: each robot's verdict, the retired names it carries, and the
+ *  robots a group of their own lets into what is closed to all robots. */
 export function audit(data, text) {
   const parsed = parseRobots(text);
   const crawlers = data.crawlers.map((c) => ({ token: c.token, operator: c.operator, role: c.role, ...verdict(parsed, c.token) }));
@@ -142,6 +160,10 @@ export function audit(data, text) {
     crawlers,
     blocked: crawlers.filter((c) => !c.allowed).map((c) => c.token),
     notNamed: crawlers.filter((c) => c.group !== "own").map((c) => c.token),
+    openToNamed: crawlers
+      .filter((c) => c.group === "own")
+      .map((c) => ({ token: c.token, paths: openToNamed(parsed, c.token) }))
+      .filter((c) => c.paths.length),
     retired,
     sitemaps: parsed.sitemaps,
   };

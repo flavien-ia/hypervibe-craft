@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.4.38 (5 décembre 2026)
+
+### Améliorations
+- **Audit `/geo` plus juste** : il signale un robot d'IA nommé dans son propre groupe du robots.txt qui peut encore lire ce que vous fermez à tous les autres. Il lit aussi le pare-feu de l'hébergeur, qui peut bloquer ces robots avant même le robots.txt.
+- **Formulaires publics** : nouvelle règle de projet. Un formulaire public n'envoie jamais de mail à l'adresse saisie tant qu'elle n'est pas vérifiée, et `/add-email` l'applique.
+- **`/delete-project`** : ne redemande plus un nom de projet déjà clair, et liste les projets quand plusieurs correspondent.
+- **Saisie d'une clé** : la fenêtre s'ouvre en arrière-plan quand vous devez encore fabriquer la clé. La conversation continue pendant ce temps.
+- **`/gsc`** : un seul message demande votre accord pour le réglage DNS et l'adresse Google, avant toute écriture.
+- **Suppression d'un projet chez l'hébergeur** : suit le nouveau nom de la commande de l'outil Vercel (version 68), et le garde-fou demande confirmation sous ce nom aussi.
+
+### Coulisses
+- Source de Google-Extended mise à jour dans la liste des robots d'IA.
+- Deux précisions de documentation (`/security`, variables d'environnement).
+
 ## v3.4.37 (1er décembre 2026)
 
 ### Améliorations

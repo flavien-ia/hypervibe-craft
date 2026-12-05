@@ -29,9 +29,16 @@ Your role = orchestrate the confirmations, validate the scope, present things ni
 
 ### 0.1 Identify the project
 
-If the user did not provide the name (`/delete-project <name>` or *"delete cool-trattoria"*), ask for it **before** displaying the warning - otherwise the warning will be generic.
+Find which project is meant **before** displaying the warning (otherwise the warning would be generic), and ask only what is not already plain:
+
+- **The user gave the name** (`/delete-project <name>` or *"delete cool-trattoria"*): take it.
+- **No name, but one project is plainly meant** (the session's folder is itself a project, with its `package.json` and its `.hypervibe/` or `.vercel/` folder; or the conversation has been about one project only): do not ask for the name. Name it (*"I understand you want to delete `X`."*) and go on to the warning: the double confirmation of 0.4 is where the person says yes or no, and its second question has them type the name.
+- **Several folders match** (the name given is the start of several, `bistro` and `bistro-chic`; or no name was given and several projects are in reach): never pick one. Ask which, listing them as numbered options (`AskUserQuestion`), each with its folder.
+- **Nothing matches, or no project is in reach**: ask for the name.
 
 If the name is ambiguous ("art", "site", "blog"), confirm: *"Do you want to delete the exact project `X`? I will look everywhere for resources named `X` or `X-*`."*
+
+None of this lightens the double confirmation of 0.4, which stays as it is.
 
 ### 0.2 Display the warning (mandatory, never skippable)
 
@@ -516,7 +523,7 @@ When the right was already there before this run (`github.deletion.right.ok: tru
 ## Known pitfalls (edge cases)
 
 ### Vercel: a name is not an address
-A project name is unique inside one team, and the CLI acts on the team it is set to. Deleting with a bare `vercel project rm <name>` missed a project living in the account's other team (2026-09-17), and would have deleted a same-named project of the current team instead. The deletion now goes by **id and team** (`scripts/_vercel-projects.mjs`): the REST API first (`DELETE /v9/projects/{id}?teamId=...`), then, when the token is refused, the CLI with an explicit `--scope` on every call. Two more traps of the CLI, handled there: `vercel project rm` asks for confirmation even for a project that does not exist, and a refused prompt still exits 0. Only its success line counts, and every deletion is followed by a check that the project is gone. Never delete a Vercel project by hand with a bare name either: add `--scope <team>`.
+A project name is unique inside one team, and the CLI acts on the team it is set to. Deleting with a bare `vercel project rm <name>` missed a project living in the account's other team (2026-09-17), and would have deleted a same-named project of the current team instead. The deletion now goes by **id and team** (`scripts/_vercel-projects.mjs`): the REST API first (`DELETE /v9/projects/{id}?teamId=...`), then, when the token is refused, the CLI with an explicit `--scope` on every call, under the name the installed CLI gives the command: `vercel project delete` from CLI 68 (its help names nothing else, `rm` is only an alias kept beside it), `vercel project rm` below, and from CLI 66 with `--confirm-name <name>`, the only approval an agent can give (`--yes` is refused to it). Two more traps of the CLI, handled there: the deletion asks for confirmation even for a project that does not exist, and a refused prompt still exits 0. Only its success line counts, and every deletion is followed by a check that the project is gone. Never delete a Vercel project by hand with a bare name either: add `--scope <team>`.
 
 ### R2 jurisdictions
 The two jurisdictions are separate namespaces: the SAME bucket name can exist in `global` and in `eu` simultaneously. The script scans both (Cloudflare REST API, `cf-r2-jurisdiction: eu` header for the EU one) and tags each hit with `jurisdiction: "global"|"eu"`, which the deletion then replays.

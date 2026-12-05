@@ -78,6 +78,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/vault/launch.mjs" collect-env --lang <LA
 
 Both commands **block** until the user is done, and return a non-zero exit code if they cancel or something fails. Read the exit code, do not assume success.
 
+**Run the window in the background whenever the person still has to make the key** (`run_in_background`): creating an account at a provider, finding the right page of its console and making a key takes minutes, and a command run in the foreground freezes the conversation for all that time, then is cut by its own time limit while the person is still on the provider's page. In the background, the conversation stays open: the person can ask where to click or send a screenshot, and you answer. Say that the window is open and waiting; when the command ends you are told: read its exit code then, and go on (or open the window again if it was cancelled). Never go on to the step that needs the key before the command has ended. The foreground is fine for a value the person already has in hand, pasted in seconds.
+
 ---
 
 ## The pattern - 5 steps
@@ -114,7 +116,7 @@ Cross-platform (macOS `open`, Windows `start`, Linux `xdg-open`). Always show th
 
 ### Step 3 - Collect the value
 
-- **Secret** → open the window (section above) and wait for it to return. The value never reaches you, and that is the point: you will not be able to check it yourself, so rely on the exit code.
+- **Secret** → open the window (section above), in the background when the person still has to make the key, and go on only once its command has ended. The value never reaches you, and that is the point: you will not be able to check it yourself, so rely on the exit code.
 - **Identifier** → the user pastes it in their next message. Use it, do not echo it back needlessly.
 
 ### Step 4 - Format validation

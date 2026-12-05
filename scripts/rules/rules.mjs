@@ -150,6 +150,16 @@ export const CATALOG = [
       "URLs/slugs (SEO) : toutes les routes en kebab-case ASCII (`/mon-article`, jamais `/monArticle` ni `/mon_article` ni `/MonArticle`). Courtes (3-5 mots max) et descriptives avec le mot-clé principal. Pas d'IDs numériques dans l'URL (`/blog/mon-titre` plutôt que `/blog/123`). Pour les routes dynamiques Next.js, préférer `[slug]` à `[id]`. Éviter les mots vides.",
   },
   {
+    // /security found the same hole twice (two sites, 2026): a public form mailed whatever was
+    // typed in it to the address typed in it, signed by the site's domain. Anyone could make
+    // the site write to a third party. Written in the project so that every form built later,
+    // by a skill or by hand, starts from the rule.
+    id: "public-form-recipient",
+    scope: "project",
+    text:
+      "Formulaires publics : ne jamais envoyer de mail à l'adresse saisie tant qu'elle n'est pas vérifiée. Le message va au propriétaire du site, ou bien un seul lien de confirmation part, sans texte libre, en `rateLimitedProcedure`.",
+  },
+  {
     id: "db-egress-reads",
     scope: "project",
     // 3.4.16 / 2.4.15: rewritten from what a user measured on a real account on the Launch

@@ -153,7 +153,19 @@ Exit codes: 0 read, 3 the vault is locked (open it, retry), 4 no Cloudflare key 
 - Blocked, but the records are DNS only: ✅, and say that the day they pass through Cloudflare, the policies will apply.
 - Nothing blocked, or only Training: ✅.
 
-**The hosting's firewall too.** On Vercel, the firewall has an **AI Bots Managed Ruleset**, off by default: in the project, Firewall, then Rules, the Bot Management section (Log or Deny on "AI Bots Ruleset"). Ask the user to look there, or read it with them: a Deny there turns AI robots away whatever Cloudflare says.
+**The hosting's firewall too.** On Vercel, the firewall has an **AI Bots Managed Ruleset**, off by default (Allow), which a project can set to Log or Deny, for all AI robots or per category: a Deny there turns AI robots away whatever Cloudflare says. Read it yourself, from the project's folder:
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/geo/vercel-firewall.mjs" --project-dir .
+```
+
+It only reads (one reading of the project's published firewall configuration, through the Vercel CLI's login). It gives `turnsAway` (true when the ruleset, or one of its categories, is active with Deny or Challenge on an enabled firewall), the settings found (`aiBots`), and `findings`, what they mean. `configured: false` is a firewall never touched: the ruleset is at its default, nothing is turned away.
+
+- `turnsAway: true`, while the person wants to be cited: ❌ (fix in Step 3b).
+- `turnsAway: false`: ✅ (Log only records).
+- `readable: false` (exit 3: the folder is not linked to a Vercel project, the Vercel CLI is too old for `vercel api`, not logged in, or the reading was refused): the `reason` says why, and `procedure` says where to look in the dashboard. Give it to the user and read the answer with them, as before.
+
+Never change it from here: the person decides in the dashboard (Step 3b).
 
 **Google's own setting.** Since 31 August 2026, Search Console has a setting that excludes a whole site from AI Overviews and AI Mode (Settings, then Search generative AI). If the site is connected to Search Console, ask whether it was changed: Include is the default.
 
@@ -167,6 +179,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/geo/crawlers.mjs" audit --file public/ro
 (Not deployed yet with `src/app/robots.ts`: read `src/lib/robots-ai.ts` if it exists; its line `hypervibe-ai-robots:` says the strategy and the date.)
 
 Report, by role: which robots are blocked, which follow the rules written for all robots (`notNamed`), and the **retired names** the file still carries (`retired`, with what replaced them). **Do not judge** allow vs block: it is the user's decision (Step 3c). Just report, with what each role means.
+
+**A robot named in a group of its own no longer follows the rules written for all robots** (RFC 9309: a robot follows the group that names it, and that one only). `openToNamed` lists the robots in that case that may read paths the group for all robots closes, with those paths: a site that closes `/admin` or `/api/` under `User-agent: *` and names a robot only to let it in has opened them to that robot. ⚠️ Say it in plain words, with the paths ("the file closes `/api/` to every robot, but `<robot>` has rules of its own and those do not close it: it may read `/api/`"). It is fixed in Step 3c.
 
 ### 1b - `llms.txt`: a bet, at no cost
 
@@ -315,6 +329,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/geo/crawlers.mjs" apply --strategy <stra
 - With `src/app/robots.ts` (what `/seo` creates): the rules go into `src/lib/robots-ai.ts`, which `robots.ts` reads. If `robots.ts` does not have the expected shape, the output says what to add (`todo`): add it by hand.
 - With a static `public/robots.txt`: the rules go between two markers (`# BEGIN AI robots` / `# END AI robots`); running it again replaces the block, never adds a second one. `namedTwice`: a robot also named elsewhere in the file (the rules of every group naming it combine): clean it with the user. Retired names found in 1a-iii: remove them by hand, with the user's agreement.
 - Only the robots to block get rules: a robot not named follows the rules written for all robots. "Let them all in" therefore writes no rule for them.
+- Robots reported by `openToNamed` in 1a-iii (named in a group of their own, and able to read what the file closes to all robots): show the paths and ask what the person wants for each robot. If the paths must stay closed to it, either remove its group when it only said "let it in" (not named, the robot follows the rules written for all robots again), or copy the missing `Disallow` lines into its group when the group says something else worth keeping. If the person does want that robot to read them, leave the file as it is. Do it by hand, with the user's agreement, then run the audit again: `openToNamed` must no longer name the robot.
 - Fetches made because a user asked (`user-fetch`) may not follow robots.txt: say so when the person chose to keep them out.
 
 ### 3d - `llms.txt` (optional, a bet)

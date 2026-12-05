@@ -1693,6 +1693,7 @@ expect("vercel rm site --yes", "ask");
 expect("vercel remove site", "ask");
 expect("vercel env rm DATABASE_URL production -y", "ask");
 expect("vercel project rm site", "ask");
+expect("vercel project delete site --confirm-name site", "ask");
 expect("vercel domains rm exemple.fr", "ask");
 expect("npx vercel env rm CLE preview", "ask");
 expect("wrangler delete hypervibe-jobs", "ask");

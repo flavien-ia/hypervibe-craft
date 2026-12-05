@@ -128,6 +128,12 @@ console.log("\n── Un robots.txt lu comme les robots le lisent ──");
   check("its sitemaps are read", same(a.sitemaps, ["https://example.fr/sitemap.xml"]));
   const longest = crawlers.verdict(crawlers.parseRobots("User-agent: *\nDisallow: /\nAllow: /blog\n"), "Any", "/blog/post");
   check("the longest path decides", longest.allowed === true && crawlers.verdict(crawlers.parseRobots("User-agent: *\nDisallow: /\nAllow: /blog\n"), "Any", "/").allowed === false);
+  const open = Object.fromEntries(a.openToNamed.map((c) => [c.token, c.paths]));
+  check("a robot named only to be let in may read what is closed to all robots: it is said, with the paths", same(open["Chat-User"], ["/api/"]) && same(open.IndexBot, ["/api/"]), JSON.stringify(a.openToNamed));
+  check("a robot whose own group closes the same paths, or everything, is not reported", !("TrainBot" in open) && !("Both-Extended" in open));
+  const wild = crawlers.audit(FIXTURE, "User-agent: *\nDisallow: /admin\nDisallow: /*.pdf$\nDisallow:\nAllow: /public\n\nUser-agent: TrainBot\nDisallow: /admin\n\nUser-agent: IndexBot\nDisallow: /admin/\nDisallow: /*.pdf$\n");
+  check("each closed pattern is tried on a path it matches, wildcards included; an empty Disallow and an Allow close nothing", same(wild.openToNamed, [{ token: "IndexBot", paths: ["/admin"] }, { token: "TrainBot", paths: ["/*.pdf$"] }]), JSON.stringify(wild.openToNamed));
+  check("no group for all robots, or one that closes nothing: nothing to report", crawlers.audit(FIXTURE, "User-agent: TrainBot\nAllow: /\n").openToNamed.length === 0 && crawlers.audit(FIXTURE, "User-agent: *\nAllow: /\n\nUser-agent: TrainBot\nAllow: /\n").openToNamed.length === 0);
   check("no robots.txt at all: everything is allowed", crawlers.audit(FIXTURE, "").crawlers.every((c) => c.allowed && c.group === "none"));
 }
 

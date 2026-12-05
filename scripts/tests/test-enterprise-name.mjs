@@ -60,6 +60,8 @@ const FICHIERS_VERCEL = new Set([
   "scripts/vercel/check-project-token.mjs",
   "scripts/tests/test-vercel-project-token.mjs",
   "scripts/tests/test-vercel-plan.mjs",
+  "scripts/geo/vercel-firewall.mjs",
+  "scripts/tests/test-geo-vercel-firewall.mjs",
   "scripts/delete-project/discover-resources.mjs",
   "scripts/delete-project/execute-deletions.mjs",
   "skills/delete-project/SKILL.md",

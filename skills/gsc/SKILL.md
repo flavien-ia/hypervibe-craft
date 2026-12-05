@@ -126,7 +126,7 @@ printf 'header = "Authorization: Bearer %s"\n' "$TOK" | curl -s --config - -X PO
  -H "Content-Type: application/json" \
   -d '{"site":{"type":"INET_DOMAIN","identifier":"<domain>"},"owners":["<user_google_email>"]}'
 ```
-Ask the user for their Google address (the one for their Search Console) for the `owners` - this guarantees them access in the GSC UI in addition to the service account.
+The `owners` carry the user's Google address (the one for their Search Console): it guarantees them access in the GSC UI in addition to the service account. It was asked in the single message of Step 2.1, before anything was written: do not ask again here.
 
 **(d) Add the property in GSC** (after successful verification):
 ```bash
@@ -144,6 +144,15 @@ The value `google-site-verification=...` (from Step 1a) goes into a **root TXT (
 
 ### 2.1 - DNS on Cloudflare (standard Hypervibe case)
 
+**Before writing anything, ask both things in ONE message**, and wait for the answer:
+
+> To prove to Google that the site is yours, I am going to add one line to your domain's DNS: a TXT record on `@` whose value is `google-site-verification=XXXX`. It changes nothing about the site nor about your emails.
+>
+> 1. Do you agree that I add it?
+> 2. Which Google address should get access to Search Console (the one you sign in to Google with)?
+
+Nothing is written to the DNS, and no verification is asked of Google, before the two answers. One message, not two: asked one after the other, they stop the person twice for the same step.
+
 The domain is managed by Cloudflare (after `/add-domain`). Cloudflare token from the vault:
 ```bash
 CFTOK=$(node "${CLAUDE_SKILL_DIR}/../../scripts/vault/vault.mjs" get CLOUDFLARE api_token); RC=$?
@@ -153,7 +162,7 @@ printf 'header = "Authorization: Bearer %s"\n' "$CFTOK" | curl -s --config - -X 
  -H "Content-Type: application/json" \
   -d '{"type":"TXT","name":"@","content":"google-site-verification=XXXX","ttl":300}'
 ```
-Show the user what is being added (TXT type, name @, value), noting that it changes nothing about the site.
+The record written is the one shown in the message above (TXT type, name @, value): confirm it in one line once it is in place.
 
 ### 2.2 - DNS elsewhere (manual)
 
