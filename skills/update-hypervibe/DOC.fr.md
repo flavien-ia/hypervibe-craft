@@ -18,6 +18,8 @@ Si vous avez installé le plugin **avec une commande** (`/plugin marketplace add
 
 2. **Elle compare les versions.** La vôtre face à celle publiée dans le dépôt public. Si c’est la même, elle vous le dit, remet quand même à niveau les règles de Claude et les hooks git communs de cet ordinateur (sans rien écrire dans vos dépôts), puis passe aux étapes qui ont lieu aussi quand vous êtes déjà à jour.
 
+   **Une version majeure s’installe à la main.** À partir de la 3.5.0, le plugin s’appelle Hypervibe Code, et une mise à jour ne peut pas renommer un plugin déjà installé. Quand la version publiée est la 3.5.0 ou une suivante, la commande vous le dit et ne remplace rien : vous retirez l’ancien plugin, vous téléchargez le nouveau sur hypervibe.fr, vous le téléversez, puis vous lancez `/start` une fois. Vos projets, votre coffre et vos tâches planifiées ne sont pas dans le plugin : rien n’est perdu.
+
 3. **Elle télécharge la nouvelle version** depuis hypervibe.fr. Sans compte ni clé : le plugin est open source (Apache 2.0).
 
 4. **Elle vérifie l’archive avant de toucher à quoi que ce soit.** La nouvelle version est déballée dans un dossier à part et inspectée : est-ce bien un plugin complet, la version est-elle celle attendue, rien n’essaie-t-il d’écrire en dehors de son dossier. Votre installation qui fonctionne n’est pas touchée tant que ces contrôles ne sont pas passés.

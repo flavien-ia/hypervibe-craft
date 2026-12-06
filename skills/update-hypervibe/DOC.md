@@ -18,6 +18,8 @@ If you installed the plugin **with a command** (`/plugin marketplace add flavien
 
 2. **It compares versions.** Your local version against the one published in the public repository. If they match, it tells you, still brings this computer's Claude rules and machine-wide git hooks in step (writing nothing in your repositories), then goes on to the steps that also run when you are already up to date.
 
+   **A major version is installed by hand.** From 3.5.0 the plugin is named Hypervibe Code, and an update cannot rename a plugin that is already installed. When the published version is 3.5.0 or later, the command tells you and replaces nothing: you remove the old plugin, download the new one from hypervibe.fr, upload it, then run `/start` once. Your projects, your vault and your scheduled tasks do not live in the plugin: nothing is lost.
+
 3. **It downloads the new version** from hypervibe.fr. No account, no key: the plugin is open source (Apache 2.0).
 
 4. **It checks the archive before touching anything.** The new version is unpacked to a side folder and inspected: is it a genuine complete plugin, is the version the expected one, is nothing trying to write outside its own folder. Your working installation is not touched until those checks pass.

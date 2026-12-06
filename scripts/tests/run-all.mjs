@@ -27,6 +27,7 @@ const SUITES = [
   ["the plugin's paths and the organisation's name are set by the skill that uses them", join(ROOT, "scripts", "tests", "test-skill-variables.mjs")],
   ["git hooks chain (a clone never runs its hooks)", join(ROOT, "scripts", "tests", "test-hooks-chain.mjs")],
   ["the update says where the plugin lives: no backup promised in Claude Desktop's registry, /reload-plugins, the version that runs (3.4.21)", join(ROOT, "scripts", "tests", "test-update-place.mjs")],
+  ["a copy installed before the rename never installs 3.5.0 by itself: it says the version is installed by hand, and replaces nothing (3.4.39)", join(ROOT, "scripts", "tests", "test-update-manual.mjs")],
   ["child processes and paths with spaces", join(ROOT, "scripts", "tests", "test-spawn-paths.mjs")],
   ["workflow actions on a Node GitHub still runs", join(ROOT, "scripts", "tests", "test-workflow-actions.mjs")],
   ["commands run through a shell work in Windows' shell too", join(ROOT, "scripts", "tests", "test-shell-portable.mjs")],

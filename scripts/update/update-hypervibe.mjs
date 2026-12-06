@@ -24,6 +24,7 @@ import { inflateRawSync } from "node:zlib";
 import { homedir } from "node:os";
 import path from "node:path";
 import { placeDuPlugin } from "../plugin-place.mjs";
+import { DOWNLOAD_PAGE, archiveRoot, mustInstallByHand, pluginEntry } from "./manual-install.mjs";
 
 const MANIFESTE_PUBLIC =
   "https://raw.githubusercontent.com/flavien-ia/hypervibe-harness/main/.claude-plugin/marketplace.json";
@@ -65,6 +66,15 @@ function comparerVersions(a, b) {
 
 // --- Reperage du plugin et de son mode d'installation -----------------------
 
+/** La version du plugin en place ("0.0.0" quand son manifeste ne se lit pas). */
+function versionEnPlace(pluginDir) {
+  try {
+    return String(lireJson(path.join(pluginDir, ".claude-plugin", "plugin.json")).version ?? "0.0.0");
+  } catch {
+    return "0.0.0";
+  }
+}
+
 function dossierPlugin() {
   const fourni = arg("--plugin-dir");
   if (fourni) return path.resolve(fourni);
@@ -102,13 +112,34 @@ function modeInstallation(pluginDir) {
   };
 }
 
+// La version publiee se lit d'abord sur le site, qui sert aussi l'archive : c'est lui qui dit ce
+// qu'on telechargerait. Le depot public ne sert plus que de repli (site injoignable), et le plugin
+// s'y lit sous l'un ou l'autre de ses noms : a partir de la 3.5.0 il s'y appelle `hypervibe-code`,
+// et une copie qui n'y cherchait que `hypervibe` ne trouvait plus rien (3.4.39).
 async function versionPubliee() {
+  try {
+    const r = await fetch(MANIFESTE_COURANT, { headers: { "User-Agent": "hypervibe-update" } });
+    if (r.ok) {
+      const j = await r.json();
+      if (typeof j?.version === "string" && /^\d+\.\d+\.\d+$/.test(j.version)) return j.version;
+    }
+  } catch {
+    // Site injoignable : le depot public repond peut-etre.
+  }
   const reponse = await fetch(MANIFESTE_PUBLIC, { headers: { "User-Agent": "hypervibe-update" } });
   if (!reponse.ok) throw new Error(`le depot public a repondu ${reponse.status}`);
-  const manifeste = await reponse.json();
-  const entree = (manifeste.plugins || []).find((p) => p.name === "hypervibe");
-  if (!entree?.version) throw new Error("aucune entree 'hypervibe' dans le manifeste public");
+  const entree = pluginEntry(await reponse.json());
+  if (!entree?.version) throw new Error("le plugin n'est pas dans le manifeste public");
   return entree.version;
+}
+
+/** Ce que disent `check`, `download` et `install` d'une version qui ne s'installe pas d'ici. */
+function aLaMain(locale, publiee) {
+  return {
+    manualInstall: true,
+    downloadPage: DOWNLOAD_PAGE,
+    message: `La version ${publiee} s'installe a la main, une fois : le plugin change de nom (hypervibe-code), et une mise a jour ne peut pas renommer un plugin installe. Rien n'a ete remplace : la version ${locale} continue de fonctionner.`,
+  };
 }
 
 // --- Lecture d'archive zip (sans dependance) --------------------------------
@@ -210,6 +241,10 @@ async function cmdCheck() {
     // Pour une installation suivie par Claude Code, la mise a jour lui appartient :
     // remplacer les fichiers dans son dos le mettrait en desaccord avec son registre.
     commandeNative: install.mode === "marketplace" ? `/plugin marketplace update ${install.marketplace}` : null,
+    // Une copie televersee a la main ne franchit pas le changement de nom de la 3.5.0 : elle le
+    // dit, et ne propose pas de s'installer elle-meme. Claude Code, lui, suit le renommage que le
+    // depot declare : une installation qu'il suit n'est pas concernee.
+    ...(install.mode === "manuel" && mustInstallByHand(locale, publiee) ? aLaMain(locale, publiee) : {}),
   });
 }
 
@@ -232,11 +267,16 @@ async function cmdDownload() {
   } catch (e) {
     return rendre({ ok: false, message: `Archive inexploitable : ${e.message}` }, 1);
   }
-  const manifeste = entrees.find((e) => e.nom === "hypervibe/.claude-plugin/plugin.json");
-  if (!manifeste) {
+  const racine = archiveRoot(entrees.map((e) => e.nom));
+  if (!racine) {
     return rendre({ ok: false, message: "L'archive ne contient pas de plugin Hypervibe." }, 1);
   }
-  const version = JSON.parse(manifeste.contenu.toString("utf8")).version;
+  const version = JSON.parse(entrees.find((e) => e.nom === `${racine}/.claude-plugin/plugin.json`).contenu.toString("utf8")).version;
+  // Une archive d'apres le changement de nom n'est jamais posee par cette copie (voir check).
+  const ici = versionEnPlace(dossierPlugin());
+  if (racine !== "hypervibe" || mustInstallByHand(ici, version)) {
+    return rendre({ ok: false, reason: "manual-install", version, ...aLaMain(ici, version) }, 1);
+  }
 
   const empreinte = createHash("sha256").update(buf).digest("hex");
 
@@ -329,6 +369,12 @@ function cmdInstall() {
     entrees = lireArchive(readFileSync(zip));
   } catch (e) {
     return rendre({ ok: false, message: `Archive inexploitable : ${e.message}` }, 1);
+  }
+  // Une archive d'apres le changement de nom, donnee a la main par --zip : refusee avant tout
+  // deballage. Posee ici, elle laisserait un plugin qui porte un nom sur le disque et un autre
+  // dans l'application.
+  if (archiveRoot(entrees.map((e) => e.nom)) === "hypervibe-code") {
+    return rendre({ ok: false, reason: "manual-install", ...aLaMain(ancienne, "3.5.0 ou suivante") }, 1);
   }
 
   // On deballe et on controle AVANT de toucher au plugin en place : tant que la

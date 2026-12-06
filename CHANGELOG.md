@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.4.39 (6 décembre 2026)
+
+### Améliorations
+- **`/update-hypervibe` vous prévient d'une version majeure** : la prochaine version, la 3.5.0, change le nom du plugin, qui devient Hypervibe Code. Une mise à jour ne peut pas renommer un plugin déjà installé : quand cette version sera sortie, la commande vous le dira clairement et vous donnera les trois gestes à faire (retirer l'ancien plugin, télécharger le nouveau sur hypervibe.fr, le téléverser), sans rien remplacer. Vos projets, votre coffre et vos tâches planifiées ne sont pas dans le plugin : rien n'est perdu.
+- **La version publiée se lit sur hypervibe.fr** : la commande demande au site quelle est la dernière version, et ne se rabat sur le dépôt public que si le site ne répond pas.
+
+### Coulisses
+- Une archive de la nouvelle version donnée à la main à la mise à jour est refusée avant tout changement, avec la même explication.
+
 ## v3.4.38 (5 décembre 2026)
 
 ### Améliorations
